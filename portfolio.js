@@ -11,8 +11,8 @@
    from:'79%', to:'90%', label:'of checks passed on a support-reply prompt',
    blurb:'Regression tests for LLM prompts: exact checks, an LLM judge, repeat runs and a pass/fail gate. It also caught a "better" revision that reopened a prompt-injection leak.',
    links:[['Read the story','stories/promptcheck.html'],['See the report','tools/promptcheck-report.html']]},
-  {name:'RaterBench', tags:['AI rating','Rubrics','Cohen’s kappa'], img:'img/tools/raterbench-still.webp',
-   from:'κ 0.12', to:'κ 0.58', label:'LLM-judge agreement with reference raters, after a reasoning-first prompt',
+  {name:'RaterBench', tags:['AI rating','Rubrics','Agreement scoring'], img:'img/tools/raterbench-still.webp',
+   from:'0.12', to:'0.58', label:'LLM-judge agreement with reference raters, after a reasoning-first prompt',
    blurb:'Rate AI responses side by side with a rubric, rater self-checks, calibration against an answer key and inter-rater agreement.',
    links:[['Read the story','stories/raterbench.html'],['Open it live','tools/raterbench/index.html']]},
 ];
