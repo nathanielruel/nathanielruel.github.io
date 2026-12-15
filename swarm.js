@@ -200,7 +200,10 @@ export function startSwarm(canvas, {watch, mobile, reduce, toggle}) {
   function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
     const hero = canvas.closest('section').getBoundingClientRect();
-    const target = Math.min(1, Math.max(0, -hero.top / (hero.height * .8)));
+    // Only blow the name apart once it is fully built (about 5 s) and the hero is mostly scrolled away;
+    // on phones the name sits low, so a small scroll must not wipe it (Nate, 2026-12-15).
+    const built = time > 5, start = small ? .45 : .2;
+    const target = built ? Math.min(1, Math.max(0, (-hero.top / hero.height - start) / (1 - start))) : 0;
     scrollP += (target - scrollP) * Math.min(1, dt * 8);
     draw(step(dt));
     canvas.parentElement.classList.toggle('named', time > 2.6 && scrollP < .5);
