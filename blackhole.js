@@ -86,7 +86,7 @@ export function startBlackHole(canvas, {watch, mobile, toggle}) {
   let tx = 0, ty = 0, x = 0, y = 0, zoom = 0, slowFrames = 0;
   function resize() {
     const w = canvas.clientWidth, hgt = canvas.clientHeight; if (!w || !hgt) return;
-    if (small !== mobile.matches) { small = mobile.matches; compile(small ? 90 : 150); q = small ? .8 : .7; }
+    if (small !== mobile.matches) { small = mobile.matches; compile(small ? 90 : 150); q = small ? .8 : ((devicePixelRatio || 1) >= 2 ? .6 : .95); }
     const dpr = Math.min(devicePixelRatio || 1, 2) * q;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(hgt * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -104,7 +104,8 @@ export function startBlackHole(canvas, {watch, mobile, toggle}) {
   function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
     // if a weak device can't keep up, drop resolution once
-    if (dt > .028) { if (++slowFrames === 45 && q > .4) { q *= .7; resize(); } } else slowFrames = Math.max(0, slowFrames - 1);
+    // after the first 3 s (page load), if a weak device keeps missing frames, drop resolution a step
+    if (time > 11 && dt > .028) { if (++slowFrames === 90 && q > .4) { q *= .75; slowFrames = 0; resize(); } } else slowFrames = Math.max(0, slowFrames - 1);
     time += dt; const k = 1 - Math.exp(-dt * 3);
     x += (tx - x) * k; y += (ty - y) * k;
     const hero = canvas.closest('section').getBoundingClientRect();
