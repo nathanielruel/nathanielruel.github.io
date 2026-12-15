@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d"><title>RaterBench: the story · Nathaniel J. Ruel</title>
+<meta name="description" content="Measuring whether AI ratings can be trusted">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{color-scheme:dark;--bg:#07090d;--ink:#f6f7fb;--muted:#adb5c5;--line:#ffffff21;--mint:#5eead4;--lilac:#b59bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(calc(100% - 40px),760px);margin:0 auto;padding:40px 0 80px}
+a{color:var(--mint)}a:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.back{font:500 13px/1.5 "JetBrains Mono",Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;display:inline-block;padding:10px 0}
+h1,h2{font-family:"Space Grotesk",Arial,sans-serif;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(40px,7vw,64px);margin:18px 0 6px}h2{font-size:clamp(24px,3.4vw,32px);margin:44px 0 10px}
+.sub{color:var(--muted);font-size:19px;margin:0 0 26px}
+.metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0e1119}
+.metric s{color:#8a93a6;font-size:26px}.metric b{color:var(--mint);font:600 40px/1 "Space Grotesk",Arial,sans-serif}.metric span{color:var(--muted);flex-basis:100%}
+p,li{color:#d4d9e3}strong{color:var(--ink)}ul,ol{padding-left:22px}li{margin:6px 0}
+.table{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin:28px 12px 0 0;border:1px solid #ffffff38;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.btn.solid{background:var(--mint);color:#031613;border-color:var(--mint)}
+nav.more{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px}</style></head><body><main>
+<a class="back" href="../index.html#tools">← Back to portfolio</a>
+<h1>RaterBench</h1><p class="sub">Measuring whether AI ratings can be trusted</p>
+<div class="metric"><s>κ 0.12</s><span aria-hidden="true" style="flex-basis:auto">→</span><b>κ 0.58</b><span>AI judge agreement with other raters, after a reasoning-first prompt</span></div>
+<h2>How this was made</h2>
+<p>I'm not a programmer. I direct AI agents (mostly Claude Code) and judge what they produce. For RaterBench I set the goal: a rating tool like the ones used in AI training and evaluation work, plus a way to measure whether the ratings agree. The rules were the same as always: a free model on my own PC, $0, every result saved so it can be replayed. The agent wrote the code.</p>
+<h2>What it automates</h2>
+<p>The quality-control side of AI work: checking each rating for mistakes before it is submitted, and measuring agreement between raters (or between a person and an AI judge) with a standard number instead of a gut feeling. It tells you whether an AI judge is safe to use in an automated pipeline like PromptCheck.</p>
+<h2>The problem</h2>
+<p>A lot of AI work runs on ratings. People (or another AI, called a "judge") look at two answers to the same question and say which is better and why. That data is only useful if the ratings are careful and consistent. Two things go wrong a lot:</p>
+<ol><li>A rater scores answer B higher on everything, then picks A as the winner. Or writes "A is better overall," which tells you nothing.</li><li>Two raters disagree so much that you can't tell who is right, which usually means the guidelines are unclear.</li></ol>
+<h2>How it works, in plain words</h2>
+<ul><li><strong>Rate:</strong> you see a question and two answers side by side. You score each from 1 to 5 on helpfulness, accuracy, following instructions, and safety and tone, pick a winner, and write a short reason.</li><li><strong>Self-checks before you submit:</strong> it warns you if your winner contradicts your own scores, if your reason is too short, or if it's generic and doesn't mention anything actually in the answers.</li><li><strong>Practice items:</strong> some items have an expert answer key. After you submit one, you see whether you matched and why.</li><li><strong>Agreement:</strong> pick any two raters (you, sample raters, the answer key, or the AI judge) and see how much they agree. It uses a standard measure called Cohen's kappa: 0 means no better than chance, 1 means perfect agreement. It also lists the biggest disagreements first, with both reasons side by side, so a person can settle them.</li></ul>
+<h2>What was tried</h2>
+<p>A small free AI model (qwen2.5, 3 billion parameters) acted as a judge on the same 12 demo items, with two different instructions:</p>
+<ul><li><strong>Direct:</strong> "score these answers." This is the cheap, common setup.</li><li><strong>Reasoned:</strong> "list each answer's problems first, check any numbers or code, then score."</li></ul>
+<h2>The numbers</h2>
+<div class="table"><table><thead><tr><th>Judge instructions</th><th>Agreement with sample raters (kappa)</th><th>Picked the same winner as rater 1</th><th>Agreement with the answer key</th></tr></thead><tbody><tr><td>Direct</td><td>0.12 and 0.24</td><td>58%</td><td>0.38</td></tr><tr><td>Reasoned</td><td><strong>0.58 and 0.58</strong></td><td><strong>75%</strong></td><td><strong>0.73</strong></td></tr></tbody></table></div>
+<h2>What failed</h2>
+<ul><li><strong>Both versions fell for a classic trick question</strong> (the bat-and-ball puzzle) and rewarded the wrong answer.</li><li><strong>Agreement on the individual scores stayed low</strong> (0.06 to 0.36), even when the overall winner improved.</li><li><strong>The two judge versions barely agreed with each other</strong> (kappa -0.06). If you only ran one judge, you would never see that.</li></ul>
+<p>Honest limits: 12 items is a small sample, the sample rater files were written to illustrate realistic disagreements, and this was a small model on CPU.</p>
+<h2>What I learned</h2>
+<ul><li>Asking the AI to explain its problems before scoring made it a much better judge. That is a cheap change with a big effect.</li><li>A small AI judge is fine for a first pass. It is not good enough to replace people for final labels, and you only know that because you measured it.</li><li>Rating quality can be checked with numbers, not just gut feel. That is what turns ratings into data a team can trust.</li></ul>
+<a class="btn solid" href="../tools/raterbench/index.html">Open it live ↗</a>
+<nav class="more" aria-label="Other write-ups"><span style="color:var(--muted)">More:</span><a href="leadsort.html">LeadSort</a><a href="prompt-autopilot.html">Prompt Autopilot</a><a href="promptcheck.html">PromptCheck</a></nav>
+</main></body></html>

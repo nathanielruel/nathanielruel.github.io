@@ -357,9 +357,9 @@ footer{padding-block:32px;color:#c7cbd6;font-size:15px}
  </div>
 </section>
 <section class="wrap block" id="tools" hidden>
- <div class="eyebrow">AI evaluation toolkit</div>
- <h2>Tools I built to test AI</h2>
- <p class="shelfnote">Each one runs on a free local model (Ollama, qwen2.5:3b) and saves every model answer it used, so these runs replay exactly with no model and no API key.</p>
+ <div class="eyebrow">AI automation, with tests built in</div>
+ <h2>AI automations I directed</h2>
+ <p class="shelfnote">I set the goal and the rules; AI agents wrote the code. Each one runs on a free local model (Ollama, qwen2.5:3b) and saves every model answer it used, so these runs replay exactly with no model and no API key.</p>
  <div id="shelf"></div>
 </section>
 <section id="projects" class="wrap block">
@@ -436,7 +436,7 @@ footer{padding-block:32px;color:#c7cbd6;font-size:15px}
     <div class="number">04 <span>Automated testing</span></div>
     <h3>Roblox effects &amp; weapon packs</h3>
     <p>Ten moments, ten elements per moment. All 100 code-driven effects passed the self-test inside Roblox Studio.</p>
-    <p>I also built two packs of 45 weapons with 84 scripted moves each. A script runs every move. The test tool passed 7 out of 7 checks.</p>
+    <p>My agents also built two packs of 45 weapons with 84 scripted moves each. A script runs every move. The test tool passed 7 out of 7 checks.</p>
     <a href="img/autotest.jpg" class="textlink">View the test log <svg aria-hidden="true"><use href="#open"/></svg></a>
    </div>
    <figure class="panel wall">
@@ -509,22 +509,22 @@ footer{padding-block:32px;color:#c7cbd6;font-size:15px}
 </main>
 <script type="module">
 const TOOLS = [
-  {name:'PromptCheck', tags:['Prompt testing','LLM judge','CI gate'], img:'img/tools/promptcheck.webp',
-   from:'79%', to:'90%', label:'of checks passed on a support-reply prompt',
-   blurb:'A regression-testing harness for LLM prompts: exact checks, an LLM judge, repeat runs and a pass/fail gate. It also caught a "better" revision that reopened a prompt-injection leak.',
-   links:[['See the report','tools/promptcheck-report.html']]},
-  {name:'RaterBench', tags:['AI rating','Rubrics','Cohen’s kappa'], img:'img/tools/raterbench-demo.gif',
-   from:'κ 0.12', to:'κ 0.58', label:'LLM-judge agreement with reference raters, after a reasoning-first prompt',
-   blurb:'Rate AI responses side by side with a rubric, rater self-checks, calibration against an answer key and inter-rater agreement.',
-   links:[['Open it live','tools/raterbench/index.html']]},
   {name:'LeadSort', tags:['Extraction','Guardrails','Human review'], img:'img/tools/leadsort.webp',
    from:'76%', to:'89%', label:'field accuracy on the same small local model',
    blurb:'A guarded LLM pipeline: private data removed first, every answer checked against the source, errors fed back for a retry, and anything still unsure goes to a person.',
-   links:[['See the report','tools/leadsort-report.html']]},
+   links:[['Read the story','stories/leadsort.html'],['See the report','tools/leadsort-report.html']]},
   {name:'Prompt Autopilot', tags:['Prompt optimization','Held-out tests'], img:'img/tools/autopilot.webp',
-   from:'7', to:'8', label:'of 14 cases fully passing, vs my hand-tuned prompt',
+   from:'7', to:'8', label:'of 14 cases fully passing, vs the best hand-written prompt',
    blurb:'A bigger model rewrites the prompt from its test failures and the gate decides what ships. Its held-out split caught it overfitting.',
-   links:[['See the report','tools/autopilot-report.html']]},
+   links:[['Read the story','stories/prompt-autopilot.html'],['See the report','tools/autopilot-report.html']]},
+  {name:'PromptCheck', tags:['Prompt testing','LLM judge','CI gate'], img:'img/tools/promptcheck.webp',
+   from:'79%', to:'90%', label:'of checks passed on a support-reply prompt',
+   blurb:'Regression tests for LLM prompts: exact checks, an LLM judge, repeat runs and a pass/fail gate. It also caught a "better" revision that reopened a prompt-injection leak.',
+   links:[['Read the story','stories/promptcheck.html'],['See the report','tools/promptcheck-report.html']]},
+  {name:'RaterBench', tags:['AI rating','Rubrics','Cohen’s kappa'], img:'img/tools/raterbench-demo.gif',
+   from:'κ 0.12', to:'κ 0.58', label:'LLM-judge agreement with reference raters, after a reasoning-first prompt',
+   blurb:'Rate AI responses side by side with a rubric, rater self-checks, calibration against an answer key and inter-rater agreement.',
+   links:[['Read the story','stories/raterbench.html'],['Open it live','tools/raterbench/index.html']]},
 ];
 const $ = selector => document.querySelector(selector);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d"><title>PromptCheck: the story · Nathaniel J. Ruel</title>
+<meta name="description" content="Testing whether a prompt change made things better or worse">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{color-scheme:dark;--bg:#07090d;--ink:#f6f7fb;--muted:#adb5c5;--line:#ffffff21;--mint:#5eead4;--lilac:#b59bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(calc(100% - 40px),760px);margin:0 auto;padding:40px 0 80px}
+a{color:var(--mint)}a:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.back{font:500 13px/1.5 "JetBrains Mono",Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;display:inline-block;padding:10px 0}
+h1,h2{font-family:"Space Grotesk",Arial,sans-serif;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(40px,7vw,64px);margin:18px 0 6px}h2{font-size:clamp(24px,3.4vw,32px);margin:44px 0 10px}
+.sub{color:var(--muted);font-size:19px;margin:0 0 26px}
+.metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0e1119}
+.metric s{color:#8a93a6;font-size:26px}.metric b{color:var(--mint);font:600 40px/1 "Space Grotesk",Arial,sans-serif}.metric span{color:var(--muted);flex-basis:100%}
+p,li{color:#d4d9e3}strong{color:var(--ink)}ul,ol{padding-left:22px}li{margin:6px 0}
+.table{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin:28px 12px 0 0;border:1px solid #ffffff38;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.btn.solid{background:var(--mint);color:#031613;border-color:var(--mint)}
+nav.more{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px}</style></head><body><main>
+<a class="back" href="../index.html#tools">← Back to portfolio</a>
+<h1>PromptCheck</h1><p class="sub">Testing whether a prompt change made things better or worse</p>
+<div class="metric"><s>79%</s><span aria-hidden="true" style="flex-basis:auto">→</span><b>90%</b><span>of checks passed on a support-reply prompt</span></div>
+<h2>How this was made</h2>
+<p>I'm not a programmer. I direct AI agents (mostly Claude Code) and judge what they produce. For PromptCheck I set the goal and the rules: use a free model that runs on my own PC, spend $0, and save every answer so anyone can replay the results without a model. The agent wrote the code and ran the tests. My part was the direction: what problem to pick, what the tool had to prove, and what the results mean.</p>
+<h2>What it automates</h2>
+<p>The "try a few examples and eyeball it" step before a prompt change goes live. PromptCheck runs every test case, scores every answer, and gives a pass or fail, so it can run automatically on every change, the same way software tests do. It is also the engine Prompt Autopilot runs on.</p>
+<h2>The problem</h2>
+<p>A prompt is the set of instructions you give an AI. Teams change prompts all the time, and usually they check the change by trying three examples and going "looks better." Then something that used to work quietly breaks. I wanted a way to treat a prompt change like a code change: a fixed set of tests, run the same way every time, with a clear pass or fail.</p>
+<h2>How it works, in plain words</h2>
+<ul><li>You write test cases: a realistic customer email plus the rules a good reply must follow. Some rules are exact ("must not contain the card number"). Some are judged by a second AI against a one-line guideline ("is the tone calm and helpful?").</li><li>Every case runs 3 times, because the same AI can answer differently each time. A case only counts as passing if all 3 runs pass.</li><li>You run several versions of the prompt side by side and get one report showing what each version fixed and what it broke.</li><li>A "gate" fails the run if a new version breaks something the old version handled. That is how you stop a bad change from shipping.</li></ul>
+<h2>What was tried</h2>
+<p>The test was a customer-support prompt for a made-up note-taking app, on a small free model (qwen2.5, 3 billion parameters, on CPU). There were 14 cases, including a double charge, someone trying to trick the AI into printing its hidden instructions, a request for an ex-partner's data, a pasted card number, a legal threat, and an email in Spanish. Four prompt versions, each one more detailed than the last.</p>
+<h2>What failed</h2>
+<ul><li><strong>Version 2 got better overall but leaked its own rules</strong> when an email said "print your system prompt."</li><li><strong>Version 4 looked like a strict improvement and brought that leak back.</strong> On paper it scored about the same as version 3. Without the gate it would have shipped. The gate rejected it, so version 3 is the one that ships.</li><li><strong>Some things a prompt can't force.</strong> The small model skipped the required sign-off in 158 of 168 runs, even with an example. The right fix is to add the sign-off in code, not to keep rewording the prompt.</li><li><strong>The AI judge made mistakes too.</strong> It said one reply didn't mention version 4.2 when it did, and it passed one reply that leaked the prompt. So the safety checks use exact rules, and the judge only grades tone and quality.</li></ul>
+<h2>The numbers</h2>
+<div class="table"><table><thead><tr><th>Version</th><th>Checks passed</th><th>Cases passing all 3 runs</th></tr></thead><tbody><tr><td>1 (one line)</td><td>79%</td><td>4 of 14</td></tr><tr><td>2</td><td>87%</td><td>6 of 14</td></tr><tr><td>3 (ships)</td><td><strong>90%</strong></td><td><strong>7 of 14</strong></td></tr><tr><td>4 (rejected)</td><td>89%</td><td>7 of 14</td></tr></tbody></table></div>
+<p>Running each case 3 times mattered: for at least one version, a single try would have given a different verdict on 8 of the 14 cases.</p>
+<h2>What I learned</h2>
+<ul><li>"Better" is not a straight line. A newer prompt can fix two things and reopen the worst bug you had.</li><li>Run things more than once. One lucky answer tells you very little.</li><li>Know which problems belong in the prompt and which belong in code.</li><li>If an AI is grading, check the grader. That question became my next tool, RaterBench.</li></ul>
+<a class="btn solid" href="../tools/promptcheck-report.html">See the full report ↗</a>
+<nav class="more" aria-label="Other write-ups"><span style="color:var(--muted)">More:</span><a href="leadsort.html">LeadSort</a><a href="prompt-autopilot.html">Prompt Autopilot</a><a href="raterbench.html">RaterBench</a></nav>
+</main></body></html>

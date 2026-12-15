@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d"><title>LeadSort: the story · Nathaniel J. Ruel</title>
+<meta name="description" content="Turning messy job posts into a clean, checked, ranked list">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{color-scheme:dark;--bg:#07090d;--ink:#f6f7fb;--muted:#adb5c5;--line:#ffffff21;--mint:#5eead4;--lilac:#b59bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(calc(100% - 40px),760px);margin:0 auto;padding:40px 0 80px}
+a{color:var(--mint)}a:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.back{font:500 13px/1.5 "JetBrains Mono",Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;display:inline-block;padding:10px 0}
+h1,h2{font-family:"Space Grotesk",Arial,sans-serif;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(40px,7vw,64px);margin:18px 0 6px}h2{font-size:clamp(24px,3.4vw,32px);margin:44px 0 10px}
+.sub{color:var(--muted);font-size:19px;margin:0 0 26px}
+.metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0e1119}
+.metric s{color:#8a93a6;font-size:26px}.metric b{color:var(--mint);font:600 40px/1 "Space Grotesk",Arial,sans-serif}.metric span{color:var(--muted);flex-basis:100%}
+p,li{color:#d4d9e3}strong{color:var(--ink)}ul,ol{padding-left:22px}li{margin:6px 0}
+.table{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin:28px 12px 0 0;border:1px solid #ffffff38;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.btn.solid{background:var(--mint);color:#031613;border-color:var(--mint)}
+nav.more{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px}</style></head><body><main>
+<a class="back" href="../index.html#tools">← Back to portfolio</a>
+<h1>LeadSort</h1><p class="sub">Turning messy job posts into a clean, checked, ranked list</p>
+<div class="metric"><s>76%</s><span aria-hidden="true" style="flex-basis:auto">→</span><b>89%</b><span>of fields correct, same small free model</span></div>
+<h2>How this was made</h2>
+<p>I'm not a programmer. I direct AI agents (mostly Claude Code) and judge what they produce. Job posts are messy, and I'm job hunting myself, so sorting them was a real task to test on: could a small free AI turn them into a clean list without making things up? I set the goal and the rules (free model on my PC, $0, no personal data sent to the AI, every result replayable). The agent wrote the code.</p>
+<h2>What it automates</h2>
+<p>Reading job posts one by one and copying the details into a spreadsheet. LeadSort does the whole run unattended: clean the data, extract, check, retry, rank, and hand only the unclear cases to a person. The same pattern fits any "turn messy text into clean rows" job, like invoices, support emails or forms.</p>
+<h2>The problem</h2>
+<p>"Ask an AI to fill in a spreadsheet" works in a demo and fails quietly in real use. Numbers get rounded or invented. A link gets "fixed." "Remote, Michigan only" turns into just "remote." A scam post looks like any other row. A small free model makes these mistakes often, which made it a good place to test safety checks.</p>
+<h2>How it works, in plain words</h2>
+<ol><li><strong>Remove personal data first.</strong> Emails, phone numbers and chat handles are blanked out before the AI sees the post.</li><li><strong>The AI fills in a fixed form</strong> (remote or not, pay, degree, how many live calls, and so on) and has to quote the words from the post that back up its answers.</li><li><strong>Check the answers against the post.</strong> Pay numbers and the apply link must appear in the post exactly. Quotes must match. Answers must make sense together (a state limit means "remote, limited," not "remote").</li><li><strong>Retry with the errors.</strong> If a check fails, the errors go back to the AI so it can fix its own answer, up to 3 tries.</li><li><strong>Send unsure cases to a person.</strong> Anything still wrong or unclear goes to a review pile instead of the results.</li><li><strong>Rank with plain rules.</strong> What's left is ranked by readable rules, and fixed scam rules (fees to start, chat-app-only contact, crypto or gift-card pay) flag likely scams.</li></ol>
+<h2>What was tried</h2>
+<p>12 made-up job posts, from clean listings to a slang-filled recruiter text, a vague one-liner, and an obvious scam. Every field was compared to a hand-labelled answer key (102 fields). The same small model ran two ways: one single try with no checks, and the full LeadSort pipeline.</p>
+<p>It took three rounds to get the checks right:</p>
+<ul><li><strong>Round 1:</strong> 77%. The checks caught errors, but strict quote matching sent good rows to review, and retries couldn't fix numbers.</li><li><strong>Round 2:</strong> 83% overall, but the rows that got through were <em>less</em> accurate (79%). Review was being triggered by nitpicks while real errors slipped by.</li><li><strong>Round 3:</strong> quote problems became soft warnings, and keywords like "standup" or "annotation" make the AI double-check certain fields. 89%.</li></ul>
+<h2>The numbers</h2>
+<div class="table"><table><thead><tr><th></th><th>Single try, no checks</th><th>LeadSort</th></tr></thead><tbody><tr><td>Fields correct, all rows</td><td>76%</td><td><strong>89%</strong></td></tr><tr><td>Fields correct in rows let through</td><td>76%</td><td><strong>91%</strong></td></tr><tr><td>Live-call load correct</td><td>56%</td><td><strong>89%</strong></td></tr><tr><td>Pay period / apply link correct</td><td>83% / 92%</td><td><strong>100% / 100%</strong></td></tr><tr><td>Scam post caught</td><td>yes</td><td>yes, with 4 named reasons</td></tr></tbody></table></div>
+<p>The best catch: the AI wrote a "$165k-$210k" salary as 165-210 three times in a row. The check refused it every time and sent the post to a person, instead of letting a wrong salary into the list.</p>
+<h2>What failed</h2>
+<ul><li>"Does this job focus on AI?" was the weakest field (40%). The small model under-rated AI-heavy jobs, and the answer key is a judgement call.</li><li>A vague "AI Specialist" ad was read as remote when it shouldn't have been.</li><li>"Degree or equivalent experience" was once read as "degree required."</li><li>The checks were tuned while looking at these same 12 posts. The honest next test is a fresh set of posts.</li></ul>
+<h2>What I learned</h2>
+<ul><li>Make the AI show its evidence. Quotes turn "trust me" into something you can check.</li><li>More checks can make things worse. Round 2 shows that if the checks flag the wrong things, real errors slip through.</li><li>When it's unsure, send it to a person. A short review pile beats a wrong row in the results.</li></ul>
+<a class="btn solid" href="../tools/leadsort-report.html">See the full report ↗</a>
+<nav class="more" aria-label="Other write-ups"><span style="color:var(--muted)">More:</span><a href="prompt-autopilot.html">Prompt Autopilot</a><a href="promptcheck.html">PromptCheck</a><a href="raterbench.html">RaterBench</a></nav>
+</main></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d"><title>Prompt Autopilot: the story · Nathaniel J. Ruel</title>
+<meta name="description" content="Letting a bigger AI rewrite a prompt, and catching it when it cheats">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>:root{color-scheme:dark;--bg:#07090d;--ink:#f6f7fb;--muted:#adb5c5;--line:#ffffff21;--mint:#5eead4;--lilac:#b59bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(calc(100% - 40px),760px);margin:0 auto;padding:40px 0 80px}
+a{color:var(--mint)}a:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.back{font:500 13px/1.5 "JetBrains Mono",Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;display:inline-block;padding:10px 0}
+h1,h2{font-family:"Space Grotesk",Arial,sans-serif;letter-spacing:-.04em;line-height:1.1}
+h1{font-size:clamp(40px,7vw,64px);margin:18px 0 6px}h2{font-size:clamp(24px,3.4vw,32px);margin:44px 0 10px}
+.sub{color:var(--muted);font-size:19px;margin:0 0 26px}
+.metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#0e1119}
+.metric s{color:#8a93a6;font-size:26px}.metric b{color:var(--mint);font:600 40px/1 "Space Grotesk",Arial,sans-serif}.metric span{color:var(--muted);flex-basis:100%}
+p,li{color:#d4d9e3}strong{color:var(--ink)}ul,ol{padding-left:22px}li{margin:6px 0}
+.table{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin:28px 12px 0 0;border:1px solid #ffffff38;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink)}
+.btn.solid{background:var(--mint);color:#031613;border-color:var(--mint)}
+nav.more{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px}</style></head><body><main>
+<a class="back" href="../index.html#tools">← Back to portfolio</a>
+<h1>Prompt Autopilot</h1><p class="sub">Letting a bigger AI rewrite a prompt, and catching it when it cheats</p>
+<div class="metric"><s>7</s><span aria-hidden="true" style="flex-basis:auto">→</span><b>8</b><span>of 14 cases fully passing, vs the best hand-written prompt</span></div>
+<h2>How this was made</h2>
+<p>I'm not a programmer. I direct AI agents (mostly Claude Code) and judge what they produce. Prompt Autopilot is built on top of PromptCheck. I set the goal: could a bigger AI do the prompt-tuning work by itself, and could we tell whether its improvements were real? The rules were the same: free or already-paid tools only, $0 extra, every result saved. The agent wrote the code.</p>
+<h2>What it automates</h2>
+<p>The slow human loop of prompt tuning: read the failures, guess why, rewrite, test again. Autopilot runs that loop by itself for a set number of rounds, and the tests decide what gets kept. It plugs into PromptCheck, so the same tests that guard a hand-written prompt also guard the automated one.</p>
+<h2>The problem</h2>
+<p>In PromptCheck, improving the support prompt took several rounds of rewriting by hand: read the failures, figure out why, rewrite, test again. That is slow. The obvious idea is to let a stronger AI do the rewriting. The danger is that it learns to pass the tests without actually getting better, the same way a student can memorize the answers to a practice exam.</p>
+<h2>How it works, in plain words</h2>
+<ul><li>The 14 test cases are split in two: 10 "practice" cases and 4 "held-out" cases. The rewriting AI only ever sees the practice cases.</li><li>Each round, the rewriting AI reads which practice cases failed and why, writes down what it thinks went wrong, and rewrites the prompt.</li><li>PromptCheck runs all the tests again. The rewrite is kept only if practice results improve and nothing that used to pass breaks.</li><li>The held-out cases are scored every round but never shown to the rewriter. If practice scores rise while held-out scores fall, the prompt is memorizing the practice cases instead of getting better. That is called overfitting.</li></ul>
+<h2>What was tried</h2>
+<p>Both runs started from the weakest one-line prompt, with the same product facts a person would get. The small model still wrote the actual replies. Two different rewriters were tried:</p>
+<ul><li>a free local 7-billion-parameter model on my GPU</li><li>ChatGPT, through its command-line tool, on my existing subscription</li></ul>
+<h2>The numbers</h2>
+<div class="table"><table><thead><tr><th></th><th>Best hand-written prompt</th><th>Local 7B rewriter</th><th>ChatGPT rewriter</th></tr></thead><tbody><tr><td>Checks passed, all 14 cases</td><td>90%</td><td>90%</td><td><strong>91%</strong></td></tr><tr><td>Cases fully passing</td><td>7 of 14</td><td>6 of 14</td><td><strong>8 of 14</strong></td></tr><tr><td>Practice / held-out checks passed</td><td>93% / 83%</td><td>91% / 88%</td><td>96% / <strong>78%</strong></td></tr><tr><td>Rounds kept</td><td>(hand-written)</td><td>1 of 6</td><td>3 of 6</td></tr><tr><td>Time, unattended</td><td></td><td>8 min</td><td>37 min</td></tr></tbody></table></div>
+<h2>What failed</h2>
+<ul><li><strong>The local 7B rewriter stalled.</strong> After one useful round, it kept returning the same prompt.</li><li><strong>The ChatGPT rewriter overfit.</strong> It beat the hand-written prompt overall, but in its later rounds practice scores climbed from 79% to 96% while held-out scores peaked at round 2 (85%) and fell to 78%. Its "best" final prompt was memorizing the practice cases. The report flags this and recommends shipping round 2 instead.</li><li>14 test cases is small. More, and more varied, cases would make the held-out check more reliable.</li></ul>
+<h2>What I learned</h2>
+<ul><li>An AI can do real prompt-tuning work unattended, and a stronger rewriter makes a clear difference.</li><li>You can't trust its last round just because the score went up. You need test cases it never sees.</li><li>This is the same lesson as in machine learning generally: measure on data the system wasn't tuned on, or you are fooling yourself.</li></ul>
+<a class="btn solid" href="../tools/autopilot-report.html">See the full report ↗</a>
+<nav class="more" aria-label="Other write-ups"><span style="color:var(--muted)">More:</span><a href="leadsort.html">LeadSort</a><a href="promptcheck.html">PromptCheck</a><a href="raterbench.html">RaterBench</a></nav>
+</main></body></html>
