@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d">
+<meta name="description" content="Nathaniel J. Ruel · Michigan, remote. See how I direct AI agents, evaluate their work and turn mistakes into automatic checks.">
+<title>Nathaniel J. Ruel — AI Operations &amp; Evaluation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath fill='%235eead4' d='M0 29 6 3h6l9 16 4-16h7l-6 26h-6L11 13 7 29z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07090d;--panel:#0e1119;--ink:#f6f7fb;--muted:#adb5c5;--line:#ffffff21;--mint:#5eead4;--lilac:#b59bff;--red:#ff788c;--display:"Space Grotesk",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,"Courier New",monospace;--gutter:7vw}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure,ul{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#5eead449;color:white}
+[hidden]{display:none!important}
+a,button{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{cursor:pointer;border:0;background:none;padding:0}
+a:focus-visible,button:focus-visible,iframe:focus-visible{outline:3px solid var(--lilac);outline-offset:4px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none;flex-shrink:0}
+h1,h2,h3,h4,.brand{font-family:var(--display);line-height:1.04;letter-spacing:-.055em}
+h2{font-size:clamp(48px,6.2vw,96px)}
+h3{font-size:clamp(36px,4.1vw,68px)}
+h4{font-size:clamp(25px,2.3vw,38px)}
+p{color:var(--muted);max-width:56ch}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(calc(100% - 2 * var(--gutter)),1392px);margin-inline:auto}
+.row,.btn,.brand,.tagline,.key,.nav,.controls{display:flex;align-items:center}
+.row{justify-content:space-between;gap:18px}
+.btn{justify-content:center;gap:12px;min-height:54px;padding:0 23px;border:1px solid #ffffff38;border-radius:10px;background:#10131b99;font-weight:600;font-size:15px;letter-spacing:-.018em;transition:.25s}
+.btn:hover,.round:hover{background:#1b1f29;border-color:#ffffff7a;transform:translateY(-2px)}
+.solid{color:#031613;background:var(--mint);border-color:var(--mint);box-shadow:0 0 28px #5eead417,inset 0 1px 0 #fff6}
+.solid:hover{background:#98ffed;border-color:var(--mint);box-shadow:0 4px 36px #5eead42b}
+.round{border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;width:44px;height:44px;transition:.25s}
+.round svg{width:17px}
+.mono,.tagline,.key,.eyebrow{font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.mint{color:var(--mint)}.violet{color:var(--lilac)}.red{color:var(--red)}
+#top{min-height:max(740px,100svh);display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 73% 46%,#10122466,transparent 57%),var(--bg)}
+#top:before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,#9dacfa0d 1px,transparent 1px),linear-gradient(#9dacfa0d 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 60% 60% at 70% 50%,#000,transparent);z-index:-1}
+header{position:relative;z-index:3;border-bottom:1px solid #ffffff15}
+header>.wrap{height:clamp(80px,10vh,100px)}
+.brand{gap:12px;font-size:21px;letter-spacing:-.04em;font-weight:700;min-height:44px}
+.brand svg{width:36px;height:36px;stroke:none}
+.nav{gap:34px;color:#c1c5d0;font-size:15px;font-weight:500;position:absolute;left:50%;transform:translateX(-50%)}
+.nav a,footer a,.scroll{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.nav a{justify-content:center}
+.nav a:hover,footer a:hover,.scroll:hover{color:var(--mint)}
+header .btn{min-height:45px;font-size:14px;padding:0 18px;gap:10px;border-radius:9px}
+header b{font-weight:600}header .btn svg{width:17px}
+#menu{display:none}
+.intro{flex:1;display:flex;align-items:center;padding-block:54px}
+.copy{position:relative;pointer-events:none}
+.copy a{pointer-events:auto}
+.tagline{gap:12px;color:var(--mint);margin-bottom:28px;letter-spacing:.125em}
+.tagline .dot{box-shadow:0 0 0 5px #5eead411,0 0 14px #5eead48a;margin-left:5px}
+.tagline span{color:#a1aabc;border-left:1px solid #ffffff36;padding-left:17px;margin-left:5px}
+h1{font-size:clamp(88px,min(8.35vw,13.2vh),146px);line-height:.97;letter-spacing:-.059em;margin-left:-.05em}
+h1 span{display:block;width:fit-content;padding:0 .06em .07em 0;background:linear-gradient(102deg,#5af1d3 6%,#76e2e2 40%,#9dbcf9 67%,#ba91ff 92%);background-clip:text;color:transparent}
+.copy p{font-size:clamp(18px,1.38vw,23px);line-height:1.55;color:#b4bbca;max-width:min(34vw,505px);margin:22px 0 32px;letter-spacing:-.012em}
+.controls{gap:14px;flex-wrap:wrap}
+.stage{position:absolute;inset:0;z-index:-1;mask-image:linear-gradient(to right,transparent 19%,#0003 35%,#000 49%);background:radial-gradient(ellipse 33% 32% at 58% 57%,#6424f530,transparent),radial-gradient(ellipse 24% 43% at 84% 54%,#00ffe31a,transparent)}
+.stage canvas{mix-blend-mode:screen;width:100%;height:100%;display:block}
+.stage #swarm{position:absolute;inset:0}
+.shelfnote{color:var(--muted);max-width:52ch;margin:14px 0 40px}
+#shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tool{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#121625,#0a0d14 60%);display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.tool:hover{border-color:#5eead455;transform:translateY(-3px)}
+.tool .tshot{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#05070b}
+.tool .tshot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s}
+.tool:hover .tshot img{transform:scale(1.03)}
+.tbody{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tool h3{font-size:clamp(24px,2.2vw,32px);margin:0}
+.metric{display:flex;align-items:baseline;gap:12px;font-family:var(--display);letter-spacing:-.04em}
+.metric s{text-decoration:none;color:#7d8597;font-size:clamp(22px,2vw,30px)}
+.metric i{font-style:normal;color:var(--lilac);font-size:22px}
+.metric b{font-size:clamp(40px,4vw,60px);line-height:1;background:linear-gradient(92deg,var(--mint),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tool small{color:#aab2c3;font-size:14px;margin-top:-4px}
+.tool p{color:var(--muted);margin:4px 0 0;font-size:15.5px}
+.tlinks{margin-top:auto;padding-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.tbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #ffffff38;border-radius:9px;background:#10131b99;font-weight:600;font-size:14px;transition:.25s}.tbtn:hover{border-color:var(--mint);color:var(--mint)}
+@media(max-width:740px){#shelf{grid-template-columns:1fr}.tbody{padding:20px}}
+#hole{transition:opacity 1.6s ease}.named #hole{opacity:.8}
+.heroFoot{padding-block:0 26px;color:#99a2b6}
+.scroll{gap:13px;font-size:11px}
+.scroll svg{width:17px;height:22px}
+.key{gap:24px;font-size:11px;letter-spacing:.09em;color:#bbc0cf}
+.key span{display:flex;align-items:center;gap:10px}
+.key .round{margin-left:10px}
+@media(max-width:1060px){
+ :root{--gutter:5vw}.nav{gap:23px}.copy p{max-width:41vw}h1{font-size:9.6vw}.copy .btn{padding-inline:17px}
+}
+@media(max-width:840px){
+ header .btn{margin-left:auto}.nav{display:none}.nav.show{display:grid;gap:6px;top:calc(100% + 4px);background:#10131c;border:1px solid var(--line);border-radius:12px;width:100%;padding:14px 24px;box-shadow:0 20px 60px #0009}
+ #menu{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;margin-right:-10px}
+ .nav a{justify-content:flex-start}
+ header>.wrap{position:relative;gap:10px;height:72px}.copy .btn{font-size:14px;padding-inline:14px;gap:7px}
+}
+@media(max-width:740px){
+ :root{--gutter:6vw}
+ #top{min-height:100svh}
+ .brand{font-size:17px;gap:8px}.brand svg{width:29px}
+ header .btn{padding-inline:11px;font-size:13px;gap:6px}header .btn span{display:none}header b{text-transform:capitalize}
+ .intro{flex-direction:column;justify-content:center;align-items:stretch;padding-block:clamp(24px,4.5svh,44px) 0}
+ .stage{position:relative;inset:auto;order:1;flex:1 0 0;min-height:300px;max-height:420px;width:100vw;margin-left:calc(-1 * var(--gutter));mask-image:linear-gradient(transparent,#000 9%,#000 94%,transparent)}
+ .copy{z-index:1;flex:none}.tagline{font-size:10px;margin-bottom:20px}
+ h1{font-size:clamp(46px,min(15.2vw,7.6svh),84px);line-height:.98}
+ h1 span{font-size:1.1em}
+ .copy p{font-size:17px;max-width:475px;line-height:1.5;margin:18px 0 24px}
+ .copy .controls{gap:10px}.copy .btn{min-height:50px;padding-inline:15px}
+ .heroFoot{position:absolute;bottom:16px;right:var(--gutter);width:auto;padding:0}
+ .scroll,.key span{display:none}.key .round{margin:0;background:#080b12cc}
+}
+@media(max-width:740px) and (max-height:740px){
+ header>.wrap{height:60px}.intro{padding-top:18px}.tagline{margin-bottom:12px}
+ .copy p{margin:12px 0 16px;font-size:16px;line-height:1.4}
+ .copy .btn{min-height:46px}
+}
+@media(max-width:374px){
+ .copy .btn{padding-inline:9px;font-size:13px}.brand{font-size:15px}header .btn svg{display:none}.key{gap:15px}.tagline{letter-spacing:.07em}
+}
+
+/* Project chapters */
+h1{word-spacing:.045em}
+.block{padding-block:clamp(47px,5.4vw,90px);border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--mint);margin-bottom:28px}
+.eyebrow:before{content:"";width:33px;height:1px;background:currentColor}
+#projects{padding-bottom:0}
+.chapter{padding-block:clamp(42px,4.8vw,80px);border-top:1px solid var(--line)}
+.chapter:first-of-type{padding-top:32px;border:0}
+.split{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;gap:7vw}
+.number{display:flex;align-items:center;gap:18px;font:500 30px var(--mono);color:var(--lilac);letter-spacing:-.06em;margin-bottom:25px}
+.number span{font:500 12px var(--mono);color:#b7bccc;letter-spacing:.1em;text-transform:uppercase;border-left:1px solid #ffffff42;padding:3px 0 3px 18px}
+h3{margin-bottom:26px;text-wrap:balance}
+.about p+p,.jobs p{margin-top:16px}
+.about a{margin-top:22px;width:fit-content}
+.textlink{color:var(--mint);display:inline-flex;align-items:center;min-height:44px;gap:10px}
+.textlink:hover{text-decoration:underline}
+.panel{background:linear-gradient(130deg,#111520,#0b0d14 77%);border:1px solid #ffffff24;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 18px 70px #0003}
+.terminal,.browser{box-shadow:0 0 95px #7853ed12;background:#0a0c12}
+.bar{min-height:56px;padding:5px 22px;background:#ffffff04;color:#b9bed1;font:14px var(--mono);border-bottom:1px solid var(--line)}
+.bar .round{border:0;margin-right:-10px}
+.bar b{font-size:17px}
+#log{font:clamp(13px,1.04vw,17px)/1.75 var(--mono);padding:20px 26px;color:#c3c8d9}
+#runChecks div{display:flex;align-items:center;gap:14px;padding-block:4px}
+#runChecks div:after{content:"";flex:1;border-bottom:1px dashed #ffffff26}
+#runChecks span{order:1}
+#activity{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#log+div{border-top:1px solid var(--line);border-bottom:0}
+#activity .writing:after{content:"▋";color:var(--mint)}
+#checker{padding:clamp(24px,4.5vw,76px);margin-top:80px;background:radial-gradient(ellipse at 100% 0,#28195266,transparent 56%),#0c0f16}
+#checker h4{font-size:clamp(29px,3.4vw,55px);margin-bottom:14px}
+#checker p{max-width:none}
+#testArea{display:grid;grid-template-columns:1fr 1.15fr;gap:6vw;align-items:stretch;margin:32px 0 15px}
+#deliveries{display:grid;gap:10px}
+#deliveries button{display:flex;gap:15px;align-items:center;background:#151923;border:1px solid #ffffff20;border-radius:10px;color:#e0e5ef;padding:10px 18px;min-height:54px;font-size:16px;text-align:left;cursor:grab;transition:background .2s,border-color .2s}
+#deliveries button:hover,#deliveries button.chosen{border-color:var(--lilac);background:#241f38}
+#deliveries svg{color:var(--lilac)}
+#deliveries small{margin-left:auto;font:12px var(--mono)}
+#target{border:1px dashed #ffffff38;background:#080a10;border-radius:12px;padding:22px 28px;display:flex;flex-direction:column;justify-content:space-between}
+#target.over{border-color:var(--mint);background:#5eead411}
+#target.good{border:1px solid #5eead488}#target.bad{border:1px solid #ff788c88}
+#rules{margin:15px 0}
+#rules div{display:flex;justify-content:space-between;gap:4px;font:14px/2.15 var(--mono)}
+#reason{padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;min-height:4.2em}
+#progress,.hint{color:var(--muted)}
+#reset{font-size:15px;min-height:44px;padding-inline:8px;color:var(--mint)}
+/* Project visuals */
+#viewport{height:clamp(500px,72vh,660px);overflow:hidden;background:#0b0f14;mask-image:linear-gradient(#000 calc(100% - 58px),transparent)}
+#viewport:focus-within,#viewport:hover{mask-image:none}
+iframe{width:100%;height:100%;border:0;display:block}
+.browser .bar{display:grid;grid-template-columns:1fr minmax(270px,42%) 1fr;background:#121621}
+.browser .round{justify-self:end;color:var(--mint)}
+.traffic{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:18px 0 #ffcb72,36px 0 var(--mint)}
+.address{text-align:center;background:#090c12;border:1px solid var(--line);border-radius:30px;padding:6px;font-size:13px}
+.about .honesty{font-size:15px;line-height:1.6;padding-left:16px;border-left:2px solid #5eead47a}
+.honesty strong{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.art{isolation:isolate;min-height:clamp(370px,34vw,530px);padding:clamp(32px,4vw,72px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 95% 100%,#5e29c777,transparent 70%),#0e0f1c}
+.art strong,.wall strong{display:block;font:700 clamp(70px,8vw,125px)/1.1 var(--display);letter-spacing:-.08em;margin:22px 0 12px}
+.art .mono{color:var(--lilac)}
+.farm strong{background:linear-gradient(115deg,white,#a489ff);background-clip:text;color:transparent}
+#tracks{position:absolute;inset:0;z-index:-1;transform:rotate(-30deg) scale(1.8);display:flex;flex-direction:column;justify-content:space-between;opacity:.6;mask-image:linear-gradient(#fff,transparent 48%,#fff)}
+#tracks i{height:2px;background:repeating-linear-gradient(90deg,#9672ff 0 2px,transparent 2px 10px);background-size:60px 100%;animation:track 4s linear infinite}
+@keyframes track{to{transform:translateX(60px)}}
+.wall{width:100%;max-width:646px;justify-self:center}
+/* The blue edge is in the JPEG. Crop inside the rounded panel at native size or smaller. */
+.wall .crop{overflow:hidden}
+.wall img{width:calc(100% + 10px);max-width:654px;margin:-5px}
+.wall figcaption{display:flex;align-items:center;justify-content:center;gap:12%;padding:7% 4%}
+#tiles{display:grid;grid-template-columns:repeat(10,1fr);width:36%;gap:clamp(2px,.3vw,5px)}
+#tiles i{aspect-ratio:1;border-radius:18%;background:#172630;transition:background .23s,box-shadow .23s}
+#tiles .lit{background:#5eead4;box-shadow:0 0 11px #14b8a640}
+.wall strong{font-size:clamp(36px,4.1vw,72px);margin:10px 0;letter-spacing:-.06em}
+.wall b{font-size:16px;border:1px solid #5eead450;padding:5px 9px;border-radius:5px;display:inline-block;transform:scale(.8);opacity:0;transition:.4s cubic-bezier(.2,1.7,.5,1)}
+.wall.full b{transform:scale(1);opacity:1}
+.pipeline{background:radial-gradient(ellipse at 100% 50%,#0a5b5a99,transparent 68%),#091316}
+.pipeline .mono{color:var(--mint)}
+#wire{z-index:-1;position:absolute;right:-21%;width:88%;height:auto;top:50%;transform:translateY(-50%);stroke:#5eead45e;stroke-width:.8;mask-image:linear-gradient(90deg,transparent,#000)}
+.path{display:flex;align-items:center;gap:10px;font:clamp(12px,1.03vw,16px) var(--mono);margin-top:22px}
+.path i{width:7%;height:1px;background:var(--mint);position:relative}
+.path i:after{content:"";width:6px;height:6px;transform:rotate(45deg);border-top:1px solid var(--mint);border-right:1px solid var(--mint);position:absolute;right:0;top:-3px}
+.panel:not(.live) *{animation-play-state:paused!important}
+/* Background and downloads */
+.jobs,#shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
+.jobs article{padding:clamp(26px,3vw,52px);border-radius:16px;border:1px solid var(--line);background:linear-gradient(125deg,#14b8a610,#10131a)}
+.jobs article+article{background:linear-gradient(125deg,#8b5cf619,#10131a)}
+.jobs h4,#shelf h4{margin:26px 0 14px}
+.jobs b{font-weight:500;font-size:15px}
+.earlier{display:flex;align-items:baseline;gap:10px 18px;margin-top:28px;font-size:15px;color:var(--muted);flex-wrap:wrap}
+.earlier span{padding-left:18px;border-left:1px solid #ffffff38;line-height:1.2}
+.earlier b{color:white}
+#skills h2{margin-bottom:52px}
+.skill{display:grid;grid-template-columns:38% 1fr;align-items:baseline;border-top:1px solid var(--line);padding-block:32px}
+.skill p{max-width:64ch}
+.skill:last-child{padding-bottom:0}
+#resume{background:radial-gradient(ellipse at 75% 50%,#4827a63b,transparent 51%),linear-gradient(120deg,#0c191a,#080911 50%);overflow:hidden}
+#resume .split{grid-template-columns:1.5fr 1fr}
+#resume p{margin:24px 0 32px}
+#resume .hint{font-size:14px;margin:16px 0 22px}
+.contact{display:inline-flex;align-items:center;gap:10px;color:#bdc6d6;font-size:14px}
+.contact:before{content:"";width:22px;height:1px;background:var(--mint)}
+.paper{display:block;width:min(88%,360px);margin:auto;position:relative;transform:rotate(5deg);transition:transform .6s cubic-bezier(.2,.8,.3,1);border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px #ffffff3b,0 30px 60px #0007}
+.paper:hover,.paper:focus-visible{transform:rotate(0deg) scale(1.07)}
+.paper .round{background:#121623;position:absolute;bottom:16px;right:16px}
+footer{padding-block:32px;color:#c7cbd6;font-size:15px}
+.fallback{display:flex;justify-content:flex-end;align-items:center;padding-right:6%}
+.fallback i{display:block;border:3px solid var(--mint);border-radius:100%;width:14%;height:54%;transform:skewX(-12deg);box-shadow:0 0 35px #5eead480,inset 0 0 28px #5eead480}
+.fallback i:nth-child(-n+2){filter:hue-rotate(100deg)}
+.fallback i:nth-child(1){height:30%}.fallback i:nth-child(2){height:38%}.fallback i:nth-child(3){height:46%}
+.split:has(.browser){display:block}
+.split:has(.browser) .about{position:static}
+@media(max-width:960px){.browser{display:none}}
+@media(min-width:961px){
+ .split:has(.browser) .about{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:auto auto 1fr;column-gap:6vw;margin-bottom:32px}
+ .split:has(.browser) .number{grid-column:1/-1}
+ .split:has(.browser) h3{grid-row:2/3;margin-bottom:0}
+ .demoCopy{grid-column:2;grid-row:2/4}
+ .split:has(.browser) .about a{grid-column:1;grid-row:3;align-self:start}
+}
+@media(min-width:961px){.about{position:sticky;top:12vh;align-self:start;padding-top:24px}}
+@media(max-width:1130px){
+ .split{gap:4vw}
+ #testArea{gap:3vw}
+ .nav{gap:21px}
+ #resume .btn{padding:0 15px}
+}
+@media(max-width:960px){
+ .split,#resume .split{grid-template-columns:minmax(0,1fr);gap:38px}
+ .split>*{width:100%}
+ .about p{max-width:68ch}
+ .art strong{font-size:clamp(64px,14vw,112px)}
+ .wall strong{font-size:clamp(32px,8vw,68px)}
+ .path{font-size:15px}
+ #testArea{gap:16px}
+ #target{padding:20px}
+ .paper{width:305px;max-width:78%}
+ .skill{gap:20px}
+ .earlier{flex-direction:column;gap:10px}
+ .earlier span{border:0;padding:0}
+}
+@media(max-width:740px){
+ body{font-size:16px}
+ .copy .btn{flex:1;padding-inline:7px}
+ .fallback{justify-content:center}.fallback i{width:20%}
+ .browser{display:none}
+ h2{font-size:clamp(38px,10vw,57px)}
+ h3{font-size:clamp(36px,9vw,54px);margin-bottom:18px}
+ .number{font-size:24px;margin-bottom:18px}
+ .number span{font-size:11px}
+ .panel{border-radius:15px}
+ .chapter:first-of-type{padding-top:12px}
+ .chapter:has(.browser) .split{gap:0}
+ .about a.btn{width:100%}
+ #log{font-size:clamp(11px,3.3vw,13px);line-height:1.6;max-height:16em;overflow:auto;padding:12px 16px}
+ #runChecks div{gap:8px;padding-block:3px}
+ #activity{margin-top:10px;padding-top:10px}
+ .bar{font-size:12px;padding:4px 14px}
+ #checker{padding:26px 15px 10px;margin:44px -6px 0}
+ #checker .eyebrow{margin-bottom:18px}
+ #testArea{grid-template-columns:1fr;margin:22px 0 2px}
+ #deliveries{gap:7px}
+ #deliveries button{padding:8px 12px;font-size:15px;min-height:45px;gap:10px}
+ #target{padding:14px}
+ #rules{margin:9px 0}
+ #rules div{font-size:13px}
+ #reason{font-size:14px}
+ .art{min-height:295px;padding:23px}
+ .path{font-size:12px;gap:6px}
+ .wall .mono{font-size:10px}
+ .wall figcaption{gap:8%}
+ .jobs,#shelf,.skill{grid-template-columns:minmax(0,1fr)}
+ .skill{padding-block:25px;gap:12px}
+ .jobs,#shelf{margin-top:32px}
+ .jobs .violet{letter-spacing:.06em;text-wrap:balance}
+ #skills h2{margin-bottom:32px}
+ #resume .controls{display:grid;gap:10px}
+ #resume .btn{justify-content:space-between;padding-inline:20px}
+ .paper,.paper:hover,.paper:focus-visible{width:min(60%,212px);transform:none}
+ .paper .round{bottom:10px;right:10px}
+ footer{font-size:14px}
+}
+@media(max-width:360px){
+ .path{font-size:11px;gap:4px}.art{padding:15px}.copy .btn{font-size:12px;gap:5px}#deliveries svg{display:none}
+}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .chapter .split>.panel{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes arrive{from{opacity:.4;transform:translateY(32px) scale(.98)}to{opacity:1;transform:none}}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .paper,.paper:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <defs>
+  <linearGradient id="mark" x1="0" x2="1" y1="0" y2="0.4"><stop stop-color="#5eead4"/><stop offset=".45" stop-color="#68e6dd"/><stop offset="1" stop-color="#b298ff"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 38 34"><path fill="url(#mark)" d="M0 31 6 3h7l11 17L28 3h8l-6 28h-7L12 14 8 31z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+ </defs>
+</svg>
+<main>
+<section id="top" aria-labelledby="headline">
+ <header>
+  <div class="wrap row">
+   <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Nathaniel J. Ruel</a>
+   <nav class="nav" id="nav"><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#resume">Résumé</a></nav>
+   <a class="btn" href="resume.pdf" download><svg aria-hidden="true"><use href="#download"/></svg><b><span>Download </span>résumé</b></a>
+   <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </div>
+ </header>
+ <div class="intro wrap">
+  <div class="stage" aria-hidden="true"><canvas id="hole"></canvas><canvas id="swarm"></canvas></div>
+  <div class="copy">
+   <div class="tagline"><i class="dot"></i>Open to remote work <span>Michigan</span></div>
+   <h1 id="headline">I make AI <br>agents <span>reliable.</span></h1>
+   <p>I direct AI agents to build games and tools. Every mistake I catch becomes an automatic check that stops it from happening again.</p>
+   <div class="controls">
+    <a class="btn solid" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+    <a class="btn" href="#checker"><svg aria-hidden="true"><use href="#play"/></svg>Try the checker</a>
+   </div>
+  </div>
+ </div>
+ <div class="wrap row heroFoot">
+  <a class="scroll mono" href="#projects"><svg aria-hidden="true"><use href="#down"/></svg>Scroll to explore</a>
+  <div class="key"><span><i class="dot violet"></i>Agent</span><span><i class="dot mint"></i>Pass</span><span><i class="dot red"></i>Retry</span><button class="round" id="motion" aria-label="Pause animation"><svg><use href="#pause"/></svg></button></div>
+ </div>
+</section>
+<section class="wrap block" id="tools" hidden>
+ <div class="eyebrow">AI evaluation toolkit</div>
+ <h2>Tools I built to test AI</h2>
+ <p class="shelfnote">Each one runs on a free local model (Ollama, qwen2.5:3b) and saves every model answer it used, so these runs replay exactly with no model and no API key.</p>
+ <div id="shelf"></div>
+</section>
+<section id="projects" class="wrap block">
+ <div class="eyebrow">Selected projects</div>
+ <article class="chapter">
+  <div class="split">
+   <div class="about">
+    <div class="number">01 <span>AI operations</span></div>
+    <h3>Agent reliability system</h3>
+    <p>I run teams of agents in Claude Code every day. When I catch a mistake, I fix the work and write a test for that mistake. The next run has to pass it before I call the job done.</p>
+    <p>One example is a demo clip that’s just a still image. Now a script checks that the frames actually change.</p>
+   </div>
+   <div class="panel terminal">
+    <div class="bar row"><span><b class="mint">❯_</b> &nbsp; Agent run / Replay</span><button class="round" id="playRun" aria-label="Pause replay"><svg><use href="#pause"/></svg></button></div>
+    <div id="log">
+     <div id="runChecks"></div>
+     <div id="activity"><div id="runAction"></div><div id="runDetail"></div></div>
+    </div>
+    <div class="bar row"><span id="runCount"></span><span id="runState"></span></div>
+   </div>
+  </div>
+  <div id="checker" class="panel">
+   <div class="eyebrow">Interactive test</div>
+   <h4>Try to sneak one past the checker.</h4>
+   <p>Tap a delivery or drag it onto the checker. Only one passes all four rules.</p>
+   <div id="testArea">
+    <div id="deliveries"></div>
+    <div id="target">
+     <div class="row"><b>Checker</b><span id="verdict" class="mono">Ready</span></div>
+     <div id="rules"></div>
+     <p id="reason" role="status">Choose a delivery to see what gets through.</p>
+    </div>
+   </div>
+   <div class="row"><span id="progress" class="mono">0 / 5 tested</span><button id="reset">Reset test ↺</button></div>
+  </div>
+ </article>
+ <article class="chapter">
+  <div class="split">
+   <div class="about">
+    <div class="number">02 <span>AI evaluation</span></div>
+    <h3>Support triage</h3>
+    <div class="demoCopy">
+     <p>Private data comes out first. Then rules and customer mood determine which of 30 sample tickets need attention first.</p>
+     <p>Each Claude draft has to pass nine live checks and get a person’s approval. Try adding a flaw to a reply and watch the send button lock. The score tab shows results on held-out tickets.</p>
+     <p class="honesty"><strong>How this was made, honestly</strong>The tickets are made up. Claude wrote the drafts once, and they’re saved in the page. The demo runs in your browser without calling an AI service.</p>
+    </div>
+    <a class="btn solid" href="demo/index.html">Open the live demo <svg aria-hidden="true"><use href="#open"/></svg></a>
+   </div>
+   <div class="panel browser">
+    <div class="bar row"><i aria-hidden="true" class="traffic"></i><span class="address">natebakes.github.io/demo</span><a aria-label="Open demo in a new tab" target="_blank" rel="noopener" href="demo/index.html" class="round"><svg><use href="#open"/></svg></a></div>
+    <div id="viewport"></div>
+   </div>
+  </div>
+ </article>
+ <article class="chapter">
+  <div class="split">
+   <div class="about">
+    <div class="number">03 <span>Agent workflows</span></div>
+    <h3>Combat Farm</h3>
+    <p>I’m building a co-op action farming game in Unity 6. I direct agents through combat code, Blender models, animation and effects.</p>
+    <p>Hidden builds run a self-test. Each lesson becomes another check for the next build.</p>
+   </div>
+   <div class="panel farm art">
+    <div class="mono">Unity 6 &nbsp; / &nbsp; Combat Farm</div>
+    <strong>2,000+</strong>
+    <div>Saved changes since November 2026</div>
+    <div id="tracks" aria-hidden="true"></div>
+   </div>
+  </div>
+ </article>
+ <article class="chapter">
+  <div class="split">
+   <div class="about">
+    <div class="number">04 <span>Automated testing</span></div>
+    <h3>Roblox effects &amp; weapon packs</h3>
+    <p>Ten moments, ten elements per moment. All 100 code-driven effects passed the self-test inside Roblox Studio.</p>
+    <p>I also built two packs of 45 weapons with 84 scripted moves each. A script runs every move. The test tool passed 7 out of 7 checks.</p>
+    <a href="img/autotest.jpg" class="textlink">View the test log <svg aria-hidden="true"><use href="#open"/></svg></a>
+   </div>
+   <figure class="panel wall">
+    <div class="crop"><img src="img/vfx-ring.jpg" loading="lazy" width="654" height="287" alt="Ring effect running in Roblox Studio"></div>
+    <figcaption><div id="tiles" aria-hidden="true"></div><div><span class="mono">In-engine self-test</span><strong>100 / 100</strong><b class="mono mint">✓ Pass</b></div></figcaption>
+   </figure>
+  </div>
+ </article>
+ <article class="chapter">
+  <div class="split">
+   <div class="about">
+    <div class="number">05 <span>Local AI</span></div>
+    <h3>Prompt to 3D</h3>
+    <p>I run ComfyUI and Ollama on my Windows PC. A priority queue decides which job runs next.</p>
+    <p>One prompt went all the way through the workflow to a rigged 3D model in about 13 minutes.</p>
+   </div>
+   <div class="panel pipeline art">
+    <div class="mono">Local 3D pipeline</div>
+    <strong>~13 min</strong>
+    <div class="path"><span>Prompt</span><i></i><span>Job queue</span><i></i><span>Rigged model</span></div>
+    <svg viewBox="0 0 400 400" aria-hidden="true" id="wire"></svg>
+   </div>
+  </div>
+ </article>
+</section>
+
+<section id="experience" class="block wrap">
+ <div class="eyebrow">Experience</div>
+ <h2>From the factory floor<br>to <span class="mint">AI quality control.</span></h2>
+ <div class="jobs">
+  <article>
+   <div class="mono mint">Oct 2022 – present</div>
+   <h4>Finishing Operator</h4>
+   <b>The Vomela Companies · Benton Harbor, MI</b>
+   <p>I run and troubleshoot industrial cutters, check the quality of every job, maintain equipment and improve the process.</p>
+  </article>
+  <article>
+   <div class="mono violet">4+ years of production quality control</div>
+   <h4>Same instinct, new tools</h4>
+   <p>On the floor, I check the cut before the job goes out. With AI, I check the output before it ships. When an agent slips up, I turn the fix into a test that runs every time.</p>
+  </article>
+ </div>
+ <div class="earlier"><b>Earlier roles</b><span>Meijer · 2019–21</span><span>McDonald’s · 2018–19</span><span>The Friendly Tavern · Line cook · 2017–19</span></div>
+</section>
+<section id="skills" class="wrap block">
+ <div class="eyebrow">Skills</div>
+ <h2>How I work</h2>
+ <div class="skill"><h4>AI operations</h4><p>Claude Code · Multi-agent workflows · Prompt writing &amp; testing · AI output evaluation · Automated checks</p></div>
+ <div class="skill"><h4>Local workflows</h4><p>ComfyUI · Ollama · Job queues · Windows troubleshooting</p></div>
+ <div class="skill"><h4>Development</h4><p>Unity · Blender · Roblox Studio · GitHub</p></div>
+</section>
+<section id="resume" class="block">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow">Michigan &nbsp; / &nbsp; Remote</div>
+   <h2>Download résumé</h2>
+   <p>I’m looking for remote roles in AI operations, training, evaluation, prompting and workflow design.</p>
+   <div class="controls">
+    <a class="btn solid" href="resume.pdf" download>Designed PDF <svg aria-hidden="true"><use href="#download"/></svg></a>
+    <a class="btn" href="resume-plain.pdf" download>Plain PDF <svg aria-hidden="true"><use href="#download"/></svg></a>
+    <a class="btn" href="resume.docx" download>Word <svg aria-hidden="true"><use href="#download"/></svg></a>
+   </div>
+   <p class="hint">Plain PDF for online applications · Word for editing</p>
+   <small class="contact">Contact on request</small>
+  </div>
+  <a class="paper" href="resume.pdf" aria-label="Preview designed résumé PDF"><img loading="lazy" src="img/resume-preview.webp" alt="Nathaniel J. Ruel’s designed résumé" width="612" height="792"><span class="round"><svg><use href="#open"/></svg></span></a>
+ </div>
+</section>
+<footer class="wrap row"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Nathaniel J. Ruel</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script type="module">
+const TOOLS = [
+  {name:'PromptCheck', tags:['Prompt testing','LLM judge','CI gate'], img:'img/tools/promptcheck.webp',
+   from:'79%', to:'90%', label:'of checks passed on a support-reply prompt',
+   blurb:'A regression-testing harness for LLM prompts: exact checks, an LLM judge, repeat runs and a pass/fail gate. It also caught a "better" revision that reopened a prompt-injection leak.',
+   links:[['See the report','tools/promptcheck-report.html']]},
+  {name:'RaterBench', tags:['AI rating','Rubrics','Cohen’s kappa'], img:'img/tools/raterbench-demo.gif',
+   from:'κ 0.12', to:'κ 0.58', label:'LLM-judge agreement with reference raters, after a reasoning-first prompt',
+   blurb:'Rate AI responses side by side with a rubric, rater self-checks, calibration against an answer key and inter-rater agreement.',
+   links:[['Open it live','tools/raterbench/index.html']]},
+  {name:'LeadSort', tags:['Extraction','Guardrails','Human review'], img:'img/tools/leadsort.webp',
+   from:'76%', to:'89%', label:'field accuracy on the same small local model',
+   blurb:'A guarded LLM pipeline: private data removed first, every answer checked against the source, errors fed back for a retry, and anything still unsure goes to a person.',
+   links:[['See the report','tools/leadsort-report.html']]},
+  {name:'Prompt Autopilot', tags:['Prompt optimization','Held-out tests'], img:'img/tools/autopilot.webp',
+   from:'7', to:'8', label:'of 14 cases fully passing, vs my hand-tuned prompt',
+   blurb:'A bigger model rewrites the prompt from its test failures and the gate decides what ships. Its held-out split caught it overfitting.',
+   links:[['See the report','tools/autopilot-report.html']]},
+];
+const $ = selector => document.querySelector(selector);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 740px)');
+function watch(element, callback) {
+  let visible = false;
+  const update = () => callback(visible && !document.hidden, reduce.matches);
+  new IntersectionObserver(([entry]) => {visible = entry.isIntersecting; update()}).observe(element);
+  document.addEventListener('visibilitychange', update);
+  reduce.addEventListener('change', update);
+}
+import { startBlackHole } from './blackhole.js';
+import { startSwarm } from './swarm.js';
+
+function setMenu(open){
+  $('#nav').classList.toggle('show',open);
+  $('#menu').setAttribute('aria-expanded',String(open));
+}
+$('#menu').onclick=()=>setMenu(!$('#nav').classList.contains('show'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+for(const t of TOOLS){
+  const card=document.createElement('article');
+  card.className='tool';
+  card.innerHTML='<a class="tshot"><img loading="lazy" alt=""></a><div class="tbody"><span class="mono mint"></span><h3></h3><div class="metric"><s></s><i aria-hidden="true">→</i><b></b></div><small></small><p></p><div class="tlinks"></div></div>';
+  const [shot,img]=[card.querySelector('.tshot'),card.querySelector('img')];
+  shot.href=t.links[0][1]; img.src=t.img; img.alt=t.name+' screenshot';
+  card.querySelector('span').textContent=t.tags.join(' · ');
+  card.querySelector('h3').textContent=t.name;
+  card.querySelector('s').textContent=t.from; card.querySelector('b').textContent=t.to;
+  card.querySelector('small').textContent=t.label;
+  card.querySelector('p').textContent=t.blurb;
+  for(const [label,href] of t.links){const a=document.createElement('a');a.className='tbtn';a.href=href;a.textContent=label+' ↗';card.querySelector('.tlinks').append(a)}
+  $('#shelf').append(card);
+}
+$('#tools').hidden=!TOOLS.length;
+
+// Small, stored (uncompressed) ZIP with a license and a sample file.
+const archive=Uint8Array.from(atob('UEsDBBQAAAAAACO3jl1QHqR+IgAAACIAAAALAAAATElDRU5TRS50eHRGb3IgdGhpcyBpbnRlcmFjdGl2ZSBleGFtcGxlIG9ubHkuUEsDBBQAAAAAACO3jl0REf99DwAAAA8AAAAKAAAAc2FtcGxlLnR4dERlbGl2ZXJ5IHNhbXBsZVBLAQIUABQAAAAAACO3jl1QHqR+IgAAACIAAAALAAAAAAAAAAAAAACAAQAAAABMSUNFTlNFLnR4dFBLAQIUABQAAAAAACO3jl0REf99DwAAAA8AAAAKAAAAAAAAAAAAAACAAUsAAABzYW1wbGUudHh0UEsFBgAAAAACAAIAcQAAAIIAAAAAAA=='),c=>c.charCodeAt(0));
+function crc32(bytes){
+  let n=-1;
+  for(const byte of bytes){
+    n^=byte;
+    for(let j=0;j<8;j++)n=(n>>>1)^((n&1)?0xedb88320:0);
+  }
+  return (~n)>>>0;
+}
+// Only the sample format is accepted. Check both directories and each payload.
+function validPackage({file,zip}){
+  if(!/-v\d+\.\d+\.zip$/.test(file)||zip.length<22)return false;
+  const data=new DataView(zip.buffer,zip.byteOffset,zip.length), end=zip.length-22;
+  const u32=n=>data.getUint32(n,true),u16=n=>data.getUint16(n,true);
+  const read=(n,len)=>new TextDecoder().decode(zip.subarray(n,n+len));
+  if(u32(end)!==0x06054b50||u16(end+10)<2)return false;
+  let entry=u32(end+16),license=false,content=false;
+  if(entry+u32(end+12)!==end)return false;
+  for(let i=0;i<u16(end+10);i++){
+    if(entry+46>end||u32(entry)!==0x02014b50||u16(entry+10)!==0)return false;
+    const local=u32(entry+42),size=u32(entry+24),len=u16(entry+28);
+    if(!size||local+30>entry||u32(local)!==0x04034b50||u32(local+22)!==size)return false;
+    const name=read(entry+46,len);
+    const start=local+30+u16(local+26)+u16(local+28);
+    if(start+size>entry||read(local+30,u16(local+26))!==name)return false;
+    if(crc32(zip.subarray(start,start+size))!==u32(entry+16)||u32(local+14)!==u32(entry+16))return false;
+    if(name==='LICENSE.txt')license=!!read(start,size).trim();
+    else content=true;
+    entry+=46+len+u16(entry+30)+u16(entry+32);
+  }
+  return entry===end&&license&&content;
+}
+const rules=[
+  ['r_unique_previews',d=>d.previews.length>0&&new Set(d.previews).size===d.previews.length,'Two previews use the same picture.'],
+  ['r_package_zip',validPackage,'The ZIP is empty. A versioned package needs files and a license.'],
+  ['r_price_matches',d=>d.listed===d.approved,'The listing doesn’t match the approved price.'],
+  ['r_demo_moves',d=>d.frames.some(frame=>frame.some((pixel,j)=>pixel!==d.frames[0][j])),'The clip repeats a single still frame.']
+];
+const base={file:'demo-v1.0.zip',zip:archive,approved:1,listed:1,previews:['front','side','detail'],frames:[[1,0,0],[0,1,0],[0,0,1]]};
+const samples=[
+  ['Still frame clip',{frames:Array(3).fill([1,0,0])},'M3 5h18v14H3z M10 9l5 3-5 3z'],
+  ['Empty archive',{zip:new Uint8Array()},'M3 5h18v4H3z M5 9v11h14V9 M10 13h4'],
+  ['Changed listing',{listed:2},'M3 3h10l8 8-10 10-8-8z M8 8h.1'],
+  ['Complete package',{},'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10'],
+  ['Reused preview',{previews:['front','side','front']},'M3 4h18v16H3z M3 17l6-6 6 6 3-3 3 3 M15 8h1']
+];
+const target=$('#target'), tested=new Set();
+function showRules(results){
+  $('#rules').replaceChildren(...rules.map(([name],i)=>{
+    const row=document.createElement('div');
+    row.textContent=name;
+    const status=document.createElement('span');
+    status.className=!results?'':results[i]?'mint':'red';
+    status.textContent=!results?'—':results[i]?'PASS':'FAIL';
+    row.append(status);
+    return row;
+  }));
+}
+function check(i){
+  const d={...base,...samples[i][1]};
+  const result=rules.map(([,test])=>test(d));
+  const failure=result.indexOf(false), pass=failure<0;
+  const color=pass?'mint':'red',label=pass?'PASS':'FAIL';
+  buttons.forEach((button,j)=>button.classList.toggle('chosen',i===j));
+  const mark=buttons[i].querySelector('small');
+  mark.textContent=label;
+  mark.className=color;
+  tested.add(i);
+  $('#progress').textContent=tested.size+' / '+samples.length+' tested';
+  $('#reason').textContent=pass?'All four checks passed. This delivery gets through.':rules[failure][2];
+  $('#verdict').className='mono '+color;
+  $('#verdict').textContent=label+' · '+result.filter(Boolean).length+'/4';
+  target.className=pass?'good':'bad';
+  showRules(result);
+  if(!reduce.matches)target.animate(pass?[{transform:'scale(.98)'},{transform:'scale(1.01)'},{transform:'none'}]:[-4,4,-2,2,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:270});
+}
+const buttons=samples.map(([label,,path],i)=>{
+  const button=document.createElement('button');
+  button.draggable=true;
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+label+'<small></small>';
+  button.onclick=()=>check(i);
+  button.ondragstart=e=>e.dataTransfer.setData('application/x-delivery',String(i));
+  button.ondragend=()=>target.classList.remove('over');
+  $('#deliveries').append(button);
+  return button;
+});
+target.ondragover=e=>{e.preventDefault();target.classList.add('over')};
+target.ondragleave=()=>target.classList.remove('over');
+target.ondrop=e=>{
+  e.preventDefault();
+  const id=e.dataTransfer.getData('application/x-delivery');
+  if(/^[0-4]$/.test(id))check(Number(id));
+};
+$('#reset').onclick=()=>{
+  tested.clear();
+  buttons.forEach(b=>{b.className='';b.querySelector('small').textContent=''});
+  $('#progress').textContent='0 / 5 tested';
+  $('#verdict').textContent='Ready';
+  $('#verdict').className='mono';
+  $('#reason').textContent='Choose a delivery to see what gets through.';
+  target.className='';
+  showRules();
+};
+showRules();
+
+// Replay the same four rules as the interactive checker. Keep every result in view.
+const results=rules.map(([name])=>{
+  const row=document.createElement('div');
+  const status=document.createElement('span');
+  row.append(name,status);
+  $('#runChecks').append(row);
+  return status;
+});
+const firstRun=['› Check the package','Compare previews, files and frames'];
+const replay=[
+  // Passed checks, stage, hold (ms), activity
+  [0,'Running',340,...firstRun],
+  [1,'Running',220,...firstRun],
+  [2,'Running',220,...firstRun],
+  [3,'Running',300,'› Check the demo clip','Compare the frames'],
+  [3,'Issue found',1200,'› Check the demo clip','× Clip repeats a still frame'],
+  [3,'Writing rule',1250,'+ Write checks/r_demo_moves.js','Require the frames to change'],
+  [3,'Retrying',850,'› Replace the still clip','Run all four checks again'],
+  [4,'Complete',5000,'+ Added checks/r_demo_moves.js','✓ New clip passes on retry']
+];
+let replayTimer, step=0, running=false, replayPaused=false;
+function renderReplay(){
+  clearTimeout(replayTimer);
+  const [passed,state,delay,action,detail]=reduce.matches?replay.at(-1):replay[step];
+  const complete=passed===results.length;
+  const failed=state==='Issue found'||state==='Writing rule';
+  results.forEach((status,i)=>{
+    const pass=i<passed;
+    status.textContent=pass?'PASS':failed?'FAIL':state==='Retrying'?'RETRY':'RUN';
+    status.className=pass?'mint':failed?'red':'violet';
+  });
+  $('#runAction').textContent=action;
+  $('#runAction').className=state==='Writing rule'?'violet writing':'violet';
+  $('#runDetail').textContent=detail;
+  $('#runDetail').className=complete?'mint':state==='Issue found'?'red':'';
+  $('#runCount').textContent=passed?passed+'/'+results.length+' passed':'Checking package';
+  $('#runState').textContent=state;
+  $('#runState').className=complete?'mint':state==='Issue found'?'red':'violet';
+  const button=$('#playRun');
+  button.hidden=reduce.matches;
+  button.setAttribute('aria-label',replayPaused?'Play replay':'Pause replay');
+  button.querySelector('use').setAttribute('href',replayPaused?'#play':'#pause');
+  if(running&&!reduce.matches&&!replayPaused){
+    replayTimer=setTimeout(()=>{step=(step+1)%replay.length;renderReplay()},delay);
+  }
+}
+$('#playRun').onclick=()=>{replayPaused=!replayPaused;renderReplay()};
+watch($('.terminal'),visible=>{running=visible;renderReplay()});
+
+// Load the original demo only near its chapter and on desktop.
+const desktop=matchMedia('(min-width: 961px)');
+let nearDemo=false;
+function embed(){
+  if(!desktop.matches){$('#viewport').replaceChildren();return}
+  if(!nearDemo||$('#viewport iframe'))return;
+  const frame=document.createElement('iframe');
+  frame.title='Interactive support triage demo';
+  frame.loading='lazy';
+  frame.src='demo/index.html';
+  frame.onload=()=>{
+    const back=frame.contentDocument?.querySelector('a[href="../"]');
+    if(back)back.onclick=e=>{e.preventDefault();location.hash='top'};
+  };
+  $('#viewport').append(frame);
+}
+desktop.addEventListener('change',embed);
+new IntersectionObserver(([e])=>{nearDemo=e.isIntersecting;embed()},{rootMargin:'250px'}).observe($('.browser'));
+
+for(let i=0;i<53;i++){
+  const track=document.createElement('i');
+  track.style.animationDuration=(2+i%7)+'s';
+  track.style.marginLeft=(i*37%65)+'%';
+  $('#tracks').append(track);
+}
+for(let i=0;i<26;i++){
+  const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  for(const [key,val] of Object.entries({cx:200,cy:200,rx:70+i*3,ry:170,transform:'rotate('+i*6+' 200 200)'}))ring.setAttribute(key,val);
+  $('#wire').append(ring);
+}
+const tiles=Array.from({length:100},()=>$('#tiles').appendChild(document.createElement('i')));
+let wallVisible=false,previous=0;
+function fill(){
+  if(!wallVisible||document.hidden)return;
+  const rect=$('#tiles').getBoundingClientRect();
+  const count=reduce.matches?100:Math.min(100,Math.max(previous,Math.floor((innerHeight-rect.top)*100/(rect.height+35))));
+  for(;previous<count;previous++)tiles[previous].className='lit';
+  if(count===100) $('.wall').classList.add('full');
+}
+watch($('#tiles'),visible=>{wallVisible=visible;fill()});
+window.addEventListener('scroll',fill,{passive:true});
+window.addEventListener('resize',fill);
+for(const panel of document.querySelectorAll('.art')){
+  watch(panel,(active,calm)=>panel.classList.toggle('live',active&&!calm));
+}
+
+startBlackHole($('#hole'), {watch, mobile, toggle: $('#motion')});
+startSwarm($('#swarm'), {watch, mobile, reduce, toggle: $('#motion')});
+</script>
+</body>
+</html>

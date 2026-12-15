@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RaterBench · AI response rating and rater agreement</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◆</span> RaterBench</div>
+  <nav>
+    <button data-tab="rate" class="on">Rate</button>
+    <button data-tab="agree">Agreement</button>
+    <button data-tab="data">Data</button>
+  </nav>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+  <!-- RATE -->
+  <section id="tab-rate" class="tab on">
+    <aside id="itemlist"></aside>
+    <div class="workspace">
+      <div class="guidelines" id="guidelines"></div>
+      <div class="prompt"><div class="lbl">User prompt <span id="cat" class="cat"></span></div><div id="prompt"></div></div>
+      <div class="responses">
+        <div class="resp"><div class="lbl">Response A</div><pre id="respA"></pre><div class="scores" id="scoresA"></div></div>
+        <div class="resp"><div class="lbl">Response B</div><pre id="respB"></pre><div class="scores" id="scoresB"></div></div>
+      </div>
+      <div class="pref">
+        <div class="lbl">Overall, which response is better?</div>
+        <div class="prefrow" id="prefrow"></div>
+      </div>
+      <div class="why">
+        <div class="lbl">Rationale <span class="hint">point at something specific in the text</span></div>
+        <textarea id="why" rows="3" placeholder="e.g. B says the vote was unanimous, but the source says 7-2."></textarea>
+      </div>
+      <div class="qc" id="qc"></div>
+      <div class="actions">
+        <button id="prev" class="ghost">← Prev</button>
+        <button id="submit" class="primary">Submit <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
+        <button id="next" class="ghost">Next →</button>
+      </div>
+      <div class="calib" id="calib"></div>
+    </div>
+  </section>
+
+  <!-- AGREEMENT -->
+  <section id="tab-agree" class="tab">
+    <div class="agreehead">
+      <h2>Inter-rater agreement</h2>
+      <p class="muted">Compare any two raters: people, or an LLM judge. Agreement uses quadratic-weighted Cohen's kappa, which counts a 4-vs-5 split as a small disagreement and a 1-vs-5 split as a big one. Roughly: below 0.4 weak, 0.4-0.6 moderate, 0.6-0.8 substantial, above 0.8 near-perfect.</p>
+      <div class="pickers">
+        <label>Rater 1 <select id="r1"></select></label>
+        <label>Rater 2 <select id="r2"></select></label>
+      </div>
+    </div>
+    <div id="agreeCards" class="cards"></div>
+    <div class="agreegrid">
+      <div class="panel"><h3>Preference confusion matrix</h3><div id="confusion"></div></div>
+      <div class="panel"><h3>Every rater pair: preference kappa</h3><div id="pairs"></div></div>
+    </div>
+    <div class="panel"><h3>Adjudication queue <span class="muted">(biggest disagreements first)</span></h3><div id="disagree"></div></div>
+  </section>
+
+  <!-- DATA -->
+  <section id="tab-data" class="tab">
+    <div class="panel">
+      <h3>Your ratings</h3>
+      <p class="muted">Ratings save in this browser as you go. Export them as JSONL (one record per item, the usual format for training and eval data) or as a rater file another reviewer can import to compare.</p>
+      <div class="row">
+        <button id="exportJsonl" class="primary">Download JSONL</button>
+        <button id="exportRater">Download rater file</button>
+        <label class="ghostbtn">Import rater file <input type="file" id="importRater" accept=".json" hidden></label>
+        <button id="clearMine" class="danger">Clear my ratings</button>
+      </div>
+      <pre id="dataPreview" class="preview"></pre>
+    </div>
+    <div class="panel">
+      <h3>Load a different task set</h3>
+      <p class="muted">A task set is JSON with <code>dimensions</code> and <code>items</code> (<code>id, prompt, a, b</code>, optional <code>gold</code>). See <code>data/demo-tasks.js</code>.</p>
+      <label class="ghostbtn">Open task JSON <input type="file" id="importTasks" accept=".json" hidden></label>
+    </div>
+  </section>
+</main>
+
+<script src="data/demo-tasks.js"></script>
+<script src="data/llm-judge.js" onerror="window.RB_LLM_RATERS=[]"></script>
+<script src="agreement.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

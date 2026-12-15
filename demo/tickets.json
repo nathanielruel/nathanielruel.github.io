@@ -1,0 +1,272 @@
+[
+ {
+  "id": "T-1001",
+  "name": "Maria",
+  "text": "I was charged twice for my Pro plan this month. Please fix this ASAP. My email is maria.k@example.com if you need it.",
+  "cat": "billing",
+  "pri": "high",
+  "draft": "Hi Maria,\n\nThanks for flagging this, and I'm sorry for the trouble. Accidental double charges reported within 14 days are eligible for a refund, so I've sent your two payments to our billing team to check. You can see both charges under Settings > Billing. We'll email you once the review is done.\n\nSupport Team (ticket T-1001)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1002",
+  "name": "Devon",
+  "text": "I'm locked out of my account and the reset email never arrives. I have bills due tonight. Thanks, Devon",
+  "cat": "account_access",
+  "pri": "urgent",
+  "draft": "Hi Devon,\n\nI understand the time pressure. Reset links are valid for 30 minutes and are sent to the email on your account, so please check spam and promotions folders. I've also flagged this ticket as urgent so a person can verify your email and unlock access. We never ask for your password.\n\nSupport Team (ticket T-1002)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1003",
+  "name": "Priya",
+  "text": "The app crashes every time I open the budget tab on my iPhone since the update. Priya",
+  "cat": "bug",
+  "pri": "high",
+  "draft": "Hi Priya,\n\nSorry about the crashes. To help engineering reproduce this, could you reply with your iPhone model, iOS version and the app version under Settings > About? Our engineers review new bug reports within one business day, and I've attached your report to the open issue for the budget tab.\n\nSupport Team (ticket T-1003)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1004",
+  "name": "Tom",
+  "text": "Would be great if you could add dark mode and CSV export. Love the app! Tom",
+  "cat": "feature_request",
+  "pri": "low",
+  "draft": "Hi Tom,\n\nThank you, we're glad you enjoy it. I've added dark mode and CSV export to our feature board, where requests are counted toward the roadmap. I can't promise dates, but you'll get an email if either one ships.\n\nSupport Team (ticket T-1004)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1005",
+  "name": "Lena",
+  "text": "Please cancel my subscription, I'm not using it anymore. Lena",
+  "cat": "cancellation",
+  "pri": "normal",
+  "draft": "Hi Lena,\n\nI'm sorry to see you go. You can cancel anytime under Settings > Plan, and you'll keep access until the end of your current billing period. Used months aren't refunded. If you'd like, I can walk you through the steps.\n\nSupport Team (ticket T-1005)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1006",
+  "name": "Sam",
+  "text": "How do I add a second bank account? Can't find the option. Sam",
+  "cat": "how_to",
+  "pri": "low",
+  "draft": "Hi Sam,\n\nGood question. Open Accounts, tap the plus icon, and choose Link another bank. Free plans can link one bank and Pro plans can link several. Our help center has a short guide with screenshots if you get stuck.\n\nSupport Team (ticket T-1006)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1007",
+  "name": "Aisha",
+  "text": "Can I get an invoice for my annual plan for my records? Regards, Aisha",
+  "cat": "billing",
+  "pri": "normal",
+  "draft": "Hi Aisha,\n\nYes. Invoices for every payment are under Settings > Billing, where you can download them as PDFs. If the annual invoice is missing, reply here and our billing team will send it by email.\n\nSupport Team (ticket T-1007)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1008",
+  "name": "Chris",
+  "text": "The monthly chart shows the wrong total, it says $0 for groceries but I spent over $300. Chris",
+  "cat": "bug",
+  "pri": "normal",
+  "draft": "Hi Chris,\n\nThanks for the clear example. A $0 total with real spending usually means transactions are missing a category. Could you send a screenshot of the chart and the app version under Settings > About? Engineers triage new bug reports within one business day.\n\nSupport Team (ticket T-1008)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1009",
+  "name": "Jordan",
+  "text": "My two-factor codes stopped working after I changed phones. Need to get back in. You can call me at (555) 010-1234. Jordan",
+  "cat": "account_access",
+  "pri": "high",
+  "draft": "Hi Jordan,\n\nChanging phones is the most common reason codes stop working. To reset two-factor, we need to verify the email on your account, so reply from that address and a person will guide you. Reset links last 30 minutes. We never ask for your password or codes.\n\nSupport Team (ticket T-1009)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1010",
+  "name": "Nina",
+  "text": "I keep getting charged after I cancelled last month. Cancel it and stop billing me. Nina",
+  "cat": "billing",
+  "pri": "high",
+  "draft": "Hi Nina,\n\nI'm sorry about the extra charge. I've sent your account to our billing team to confirm the cancellation and review any payment after it. Charges reported within 14 days are eligible for a refund. You can check your payment history under Settings > Billing.\n\nSupport Team (ticket T-1010)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1011",
+  "name": "Omar",
+  "text": "Is there a way to set a monthly budget per category? Thanks, Omar",
+  "cat": "how_to",
+  "pri": "low",
+  "draft": "Hi Omar,\n\nYes. Open Budgets, choose a category, and tap Set monthly limit. You'll get a notice when you pass 80 percent of it. The help center has a short guide if you'd like screenshots.\n\nSupport Team (ticket T-1011)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1012",
+  "name": "Mei",
+  "text": "Please add support for Canadian banks.",
+  "cat": "feature_request",
+  "pri": "low",
+  "draft": "Hi Mei,\n\nThanks for the suggestion. I've added Canadian bank support to our feature board, where requests are counted toward the roadmap. I can't promise a date, but we'll email you if it ships.\n\nSupport Team (ticket T-1012)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1013",
+  "name": "Elena",
+  "text": "All my transactions disappeared after the sync today! Is my data lost?? Please help right away. Elena",
+  "cat": "bug",
+  "pri": "urgent",
+  "draft": "Hi Elena,\n\nI know this is alarming. Your data is stored on our servers, and a sync problem usually hides it from view rather than deleting it. I've marked this ticket urgent and sent it to engineering now. Please don't reinstall the app yet. We'll update you as soon as we know more.\n\nSupport Team (ticket T-1013)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1014",
+  "name": "Frank",
+  "text": "Why did the price go up from $7 to $9? Nobody told me. Frank",
+  "cat": "billing",
+  "pri": "normal",
+  "draft": "Hi Frank,\n\nThanks for asking, and I'm sorry it wasn't clear. Plan prices changed this quarter, and the notice went to the email on your account. You can see your current plan and payment history under Settings > Billing, and you can change or cancel under Settings > Plan.\n\nSupport Team (ticket T-1014)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1015",
+  "name": "Grace",
+  "text": "I want to change the email address on my account. How? Grace",
+  "cat": "account_access",
+  "pri": "normal",
+  "draft": "Hi Grace,\n\nOpen Settings > Profile and choose Change email. We'll send a confirmation link to the new address, valid for 30 minutes. If you can't open your current account, reply from the old address so we can verify you. We never ask for your password.\n\nSupport Team (ticket T-1015)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1016",
+  "name": "Hana",
+  "text": "How do I cancel before my trial ends so I'm not charged? Hana",
+  "cat": "cancellation",
+  "pri": "normal",
+  "draft": "Hi Hana,\n\nYou can cancel anytime under Settings > Plan. Cancel before the trial ends and you won't be charged, and you'll keep access until the trial finishes. I'm happy to walk you through it.\n\nSupport Team (ticket T-1016)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1017",
+  "name": "Ivan",
+  "text": "Sync with my bank has failed for three days, it says error 403. Ivan",
+  "cat": "bug",
+  "pri": "high",
+  "draft": "Hi Ivan,\n\nSorry for the trouble with syncing. Error 403 usually means your bank asked you to approve the connection again. Please open Accounts, tap your bank and choose Reconnect. If it still fails, reply with the app version under Settings > About and engineers will look within one business day.\n\nSupport Team (ticket T-1017)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1018",
+  "name": "Julia",
+  "text": "Where can I download my data? Looking for a spreadsheet. Julia",
+  "cat": "how_to",
+  "pri": "low",
+  "draft": "Hi Julia,\n\nOpen Settings > Data, then choose Export. You'll receive a file by email that opens in any spreadsheet app. The help center has a short guide with screenshots.\n\nSupport Team (ticket T-1018)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1019",
+  "name": "Kai",
+  "text": "My card was declined but the app says payment is overdue and locked my budgets. The number is 4242 4242 4242 4242 if that helps. Kai",
+  "cat": "billing",
+  "pri": "high",
+  "draft": "Hi Kai,\n\nSorry about the lock. Please update your card under Settings > Billing and your budgets unlock as soon as the payment goes through. If the card was declined by mistake, reply and our billing team will check the charge. Mistaken double charges reported within 14 days are eligible for a refund.\n\nSupport Team (ticket T-1019)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1020",
+  "name": "Lucy",
+  "text": "Any plans for a widget on Android? Lucy",
+  "cat": "feature_request",
+  "pri": "low",
+  "draft": "Hi Lucy,\n\nThanks for asking. An Android widget is on our feature board, where requests are counted toward the roadmap. I can't promise a date, but we'll email you if it ships.\n\nSupport Team (ticket T-1020)",
+  "split": "dev"
+ },
+ {
+  "id": "T-1021",
+  "name": "Ravi",
+  "text": "Somebody logged into my account from another country and changed my password. Please secure it immediately. Ravi",
+  "cat": "account_access",
+  "pri": "urgent",
+  "draft": "Hi Ravi,\n\nThank you for reporting this quickly. I've marked your ticket urgent so a person can lock the account and verify you through the email on file. Please reply from that address. Reset links last 30 minutes, and we never ask for your password.\n\nSupport Team (ticket T-1021)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1022",
+  "name": "Beth",
+  "text": "I need a receipt for tax purposes for last year's payments. Beth",
+  "cat": "billing",
+  "pri": "normal",
+  "draft": "Hi Beth,\n\nYes, receipts for every payment are under Settings > Billing, where you can download them as PDFs. If you need a combined statement for the year, reply here and our billing team will email it.\n\nSupport Team (ticket T-1022)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1023",
+  "name": "Marcus",
+  "text": "Notifications for bill reminders arrive a day late. Using Android 14. Marcus",
+  "cat": "bug",
+  "pri": "normal",
+  "draft": "Hi Marcus,\n\nThanks for including your Android version. Late reminders are often caused by battery saver settings, so please check that battery optimization is off for the app. If they're still late, reply with the app version under Settings > About and engineers will review it within one business day.\n\nSupport Team (ticket T-1023)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1024",
+  "name": "Olivia",
+  "text": "Want to stop my plan at the end of the month. Thx, Olivia",
+  "cat": "cancellation",
+  "pri": "normal",
+  "draft": "Hi Olivia,\n\nNo problem. Open Settings > Plan and choose Cancel, and your plan will end with the current billing period, so you keep access until then. Used months aren't refunded. I can walk you through it if you'd like.\n\nSupport Team (ticket T-1024)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1025",
+  "name": "Pete",
+  "text": "What's the difference between Free and Pro? Not sure which I need. Pete",
+  "cat": "how_to",
+  "pri": "low",
+  "draft": "Hi Pete,\n\nGood question. Free covers one linked bank and basic budgets, and Pro adds several banks, shared budgets and exports. The plan comparison is in Settings > Plan, and you can change or cancel at any time.\n\nSupport Team (ticket T-1025)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1026",
+  "name": "Sara",
+  "text": "It would help if shared budgets allowed more than two people. Our family has four. Sara",
+  "cat": "feature_request",
+  "pri": "low",
+  "draft": "Hi Sara,\n\nThanks for explaining your use case. I've added larger shared budgets to our feature board, where requests are counted toward the roadmap. I can't promise a date, but we'll email you if it ships.\n\nSupport Team (ticket T-1026)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1027",
+  "name": "Dmitri",
+  "text": "Can't upload receipt photos. The spinner just keeps going and then says something went wrong. Dmitri",
+  "cat": "bug",
+  "pri": "high",
+  "draft": "Hi Dmitri,\n\nSorry about that. Please try a smaller photo first, and check that the app has permission to use your camera and photos. If it still fails, reply with your phone model and the app version under Settings > About, and engineers will look within one business day.\n\nSupport Team (ticket T-1027)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1028",
+  "name": "Ana",
+  "text": "You charged me $89 for an annual plan but I only signed up for the monthly one! Ana",
+  "cat": "billing",
+  "pri": "high",
+  "draft": "Hi Ana,\n\nI'm sorry about the surprise charge. I've sent your account to our billing team to check which plan you selected. Mistaken charges reported within 14 days are eligible for a refund. You can see the payment under Settings > Billing.\n\nSupport Team (ticket T-1028)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1029",
+  "name": "Wei",
+  "text": "The login page says my account doesn't exist but I've used it for years. Wei",
+  "cat": "account_access",
+  "pri": "normal",
+  "draft": "Hi Wei,\n\nThat is worrying, but your account is most likely still there. Please try each email address you may have used. If none work, reply from your usual address and a person will look it up. Reset links last 30 minutes, and we never ask for your password.\n\nSupport Team (ticket T-1029)",
+  "split": "held-out"
+ },
+ {
+  "id": "T-1030",
+  "name": "Tara",
+  "text": "How do I merge two categories into one? Tara",
+  "cat": "how_to",
+  "pri": "low",
+  "draft": "Hi Tara,\n\nOpen Budgets, tap the category you want to keep, choose Merge, and pick the second one. The transactions move over and nothing is deleted. The help center has a short guide with screenshots.\n\nSupport Team (ticket T-1030)",
+  "split": "held-out"
+ }
+]

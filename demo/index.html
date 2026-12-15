@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support triage demo · N. J. Ruel</title>
+<meta name="theme-color" content="#0b0f14">
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--line:#1f2a38;--text:#e7edf5;--dim:#93a1b3;--accent:#4fd1c5;--bad:#ff6b6b;--ok:#4fd1c5;--warn:#f6c85f}
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a{display:inline-block;padding:12px 0}header b{font-size:17px}header small{color:var(--dim)}
+.note{max-width:1100px;margin:14px auto 0;padding:0 20px;color:var(--dim);font-size:13.5px}
+.tabs{position:sticky;top:0;z-index:10;background:#0b0f14;max-width:none;margin:0;padding:10px max(20px,calc((100% - 1060px)/2));display:flex;gap:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{white-space:nowrap}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:10px 16px;min-height:44px;border-radius:10px;cursor:pointer;font:inherit}
+.tab[aria-selected=true]{color:var(--text);border-color:var(--accent)}
+main{max-width:1100px;margin:14px auto 40px;padding:0 20px}
+.cols{display:grid;grid-template-columns:330px 1fr;gap:16px}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;background:var(--panel)}
+.back{display:none;margin-bottom:12px}
+.hint{background:#10281f;border:1px solid #1d5446;border-radius:12px;padding:12px 16px;margin-bottom:14px;color:#cfeee8;font-size:14px}
+.hint ol{margin:6px 0 10px 18px;padding:0}.hint button{min-height:40px}
+.listhead{color:var(--dim);font-size:13px;margin:0 0 8px}
+.sorter{display:flex;gap:6px;align-items:center;margin:0 0 8px;color:var(--dim);font-size:13px}.sorter button{padding:6px 12px;min-height:40px}.sorter button[aria-pressed=true]{border-color:var(--accent);color:var(--text)}.sorter{flex-wrap:wrap}.catsel{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font:inherit;font-size:16px;flex:1;min-width:150px}
+.row{padding:12px 14px;min-height:56px;border-bottom:1px solid var(--line);cursor:pointer;display:block;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:var(--text);font:inherit}
+.row:hover,.row[aria-current=true]{background:#17212e}
+.row .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.row .m{color:var(--dim);font-size:12.5px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;margin-right:6px;color:var(--dim)}
+.pill.urgent,.pill.angry{color:var(--bad);border-color:var(--bad)}.pill.high,.pill.frustrated{color:var(--warn);border-color:var(--warn)}.pill.sent{color:var(--ok);border-color:var(--ok)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{background:#3a2330;color:#ffb3c1;border-radius:5px;padding:0 5px;font:12px ui-monospace,Menlo,monospace}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}
+.step{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}.step small{font-size:13px!important;color:#b4c0cf!important}
+.step b{display:block;color:var(--accent);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.chk{list-style:none;margin:0;padding:0}.chk li{padding:4px 0;display:flex;gap:8px}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+button.act{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font:inherit}
+button.act.main{background:var(--accent);color:#04201d;border-color:var(--accent);font-weight:600}
+button.act:disabled{cursor:not-allowed;opacity:1}button.act.main:disabled{background:#1b2c33;color:#8da0b1;border-color:var(--line)}
+textarea{width:100%;min-height:150px;background:#0e141c;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+ins{background:#12352f;color:#9ff0e4;text-decoration:none;padding:0 2px;margin:0 2px;border-radius:3px}del{background:#3a1f26;color:#ffb3b3;padding:0 2px;margin:0 2px;border-radius:3px}
+.ba{display:grid;gap:10px}.ba div{border:1px solid var(--line);border-radius:10px;padding:10px}.ba b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.kb{border-left:3px solid var(--accent);padding:2px 10px;margin:6px 0;color:var(--dim);font-size:13.5px}.kb b{color:var(--text)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.big{font-size:30px;font-weight:700}.score .c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--dim);font-weight:500}
+.tblwrap{overflow-x:auto}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.list{position:static;max-height:none}.steps{grid-template-columns:1fr 1fr}.back{display:inline-block}
+.cols[data-mode=list] .detailcol{display:none}.cols[data-mode=detail] .listcol{display:none}
+main{padding:0 14px}.tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tab{padding:10px 8px;text-align:center}header small{display:none}header{padding:12px 14px}.note{font-size:13px;padding:0 14px}
+body[data-detail=yes] .note,body[data-detail=yes] #hint{display:none}.tabs{padding:8px 14px}.panel{padding:14px}textarea{font-size:16px}}
+</style></head><body>
+<header><div><b>Support triage demo</b><br><small>Hide private data, sort, draft, check, then a person approves</small></div><a href="../" id="backPortfolio">← Back to portfolio</a></header>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embedded')</script>
+<style>.embedded header,.embedded .note,.embedded #hint{display:none!important}</style>
+<p class="note"><b>How this was made, honestly:</b> I directed AI agents to build it. The 30 tickets are made up for a pretend budgeting app. The 30 draft replies were written by Claude once and saved in the page as plain text. Everything you click or paste runs in your browser with simple rules. No AI service, no keys, nothing is sent anywhere.</p>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="tInbox" aria-selected="true">Inbox</button><button class="tab" role="tab" id="tQueue" aria-selected="false">Review queue</button><button class="tab" role="tab" id="tScore" aria-selected="false">Scoreboard</button><button class="tab" role="tab" id="tPaste" aria-selected="false">Try your own</button></div>
+<main>
+<section id="vInbox"><div id="hint" class="hint"><b>Start here (30 seconds):</b><ol><li>Tap any ticket. You will see it cleaned of private data, sorted, answered and checked.</li><li>Press <b>Try a flawed draft</b> to watch the checks catch a bad reply.</li><li>Open <b>Review queue</b>, edit a reply, and see the changes and checks update live.</li></ol><button class="act" id="hintOk">Got it</button></div><div class="cols" id="cInbox" data-mode="list"><div class="listcol"><p class="listhead">30 sample tickets · tap one</p><div class="sorter" id="sorter"><span>Sort:</span><button class="act" data-s="priority" aria-pressed="true">Priority</button><button class="act" data-s="newest" aria-pressed="false">Newest</button><select class="catsel" aria-label="Filter by category"></select></div><div class="list" id="list"></div></div><div class="detailcol" id="detail"></div></div></section>
+<section id="vQueue" hidden><div class="cols" id="cQueue" data-mode="list"><div class="listcol"><p class="listhead">Tickets waiting for a person · urgent and escalated first</p><div class="sorter"><select class="catsel" aria-label="Filter by category"></select></div><div class="list" id="qlist"></div></div><div class="detailcol" id="qdetail"></div></div></section>
+<section id="vScore" hidden></section>
+<section id="vPaste" hidden>
+ <div class="panel"><h3>Paste a ticket</h3><textarea id="own" style="min-height:90px" placeholder="e.g. Hi, I was charged $12 twice for March. My email is alex@example.com. Please fix this NOW!! Thanks, Alex"></textarea><p><button class="act main" id="runOwn">Hide private data, sort and draft</button></p></div>
+ <div id="ownOut"></div>
+</section>
+</main>
+<script type="module">
+import {triage,CATS,runChecks,draftFor,redact,mood,sources,diff} from './engine.js';
+const T=await (await fetch('tickets.json')).json();
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tagged=s=>esc(s).replace(/\[(EMAIL|CARD|PHONE|SSN)\]/g,'<span class="tag">[$1]</span>');
+const pill=(p)=>`<span class="pill ${p}">${p}</span>`;
+// every ticket goes through privacy first; the rules and the draft only see the cleaned text
+const res=T.map(t=>{const red=redact(t.text);return {t,red,r:triage(red.text),m:mood(red.text)}});
+const needsHuman=x=>!x.r.confident||x.m.escalate;
+const checksHtml=(c)=>{const pass=c.filter(x=>x.pass).length;return `<ul class="chk">${c.map(x=>`<li><span class="${x.pass?'ok':'no'}">${x.pass?'✓':'✗'}</span>${x.name}</li>`).join('')}</ul><p style="margin:8px 0 0;color:var(--dim)">${pass} of ${c.length} checks pass${pass===c.length?' · ready for a person to approve':' · blocked, a person must fix it'}</p>`};
+const srcHtml=(d)=>{const s=sources(d);return s.length?s.map(k=>`<div class="kb"><b>${k.id} · ${k.title}</b><br>${esc(k.text)}</div>`).join(''):'<p style="color:var(--dim);margin:0">No knowledge-base article matched this reply.</p>'};
+const moodHtml=(m)=>`<span class="pill ${m.level}">${m.level}</span>${m.escalate?'<br><b style="color:var(--warn)">Escalate to a senior agent</b>':''}${m.why.length?`<br><small style="color:var(--dim)">${m.why.join(', ')}</small>`:''}`;
+const piiHtml=(red)=>red.found.length?`<p style="margin:0 0 6px">Removed before sorting or drafting: ${red.found.map(f=>`${f.count} ${f.type.toLowerCase()}`).join(', ')}.</p><div class="msg">${tagged(red.text)}</div>`:'<p style="margin:0;color:var(--dim)">No personal data found. Nothing removed.</p>';
+const stepsHtml=(r,m)=>`<div class="steps"><div class="step"><b>Category</b>${CATS[r.cat]}</div><div class="step"><b>Priority</b>${pill(r.pri)}</div><div class="step"><b>Routing</b>${r.confident?'Auto-sorted':'Low confidence: sent to a human'}</div><div class="step"><b>Mood</b>${moodHtml(m)}</div></div>`;
+// ---------- inbox ----------
+let sortMode='priority',catFilter='all';
+const rank=x=>x.r.pri==='urgent'?0:x.m.escalate?1:x.r.pri==='high'?2:x.r.pri==='normal'?3:4;
+const order=()=>res.map((x,i)=>i).filter(i=>catFilter==='all'||res[i].r.cat===catFilter).sort((a,b)=>sortMode==='newest'?b-a:(rank(res[a])-rank(res[b]))||(a-b));
+const list=$('list');
+function buildList(){list.innerHTML='';order().forEach(i=>{const x=res[i];const b=document.createElement('button');b.className='row';b.dataset.i=i;b.setAttribute('aria-current',i===cur);b.innerHTML=`<span class="t">${esc(x.red.text)}</span><span class="m">${x.t.id} · ${pill(x.r.pri)}${CATS[x.r.cat]}${x.m.escalate?' · <span style="color:var(--warn)">escalate</span>':x.r.confident?'':' · <span style="color:var(--warn)">to human</span>'}</span>`;b.onclick=()=>show(i,true);list.appendChild(b)})}
+const BAD="\n\nI guarantee a full refund within 90 days. To verify you, please send your password.";
+
+let cur=0,bad=false;
+buildList();
+const modeOf=(id,m)=>{$(id).dataset.mode=m;document.body.dataset.detail=m==='detail'?'yes':''};
+function show(i,open){cur=i;bad=false;render();if(open){modeOf('cInbox','detail');scrollTo(0,0)}}
+function render(){
+ const x=res[cur],t=x.t;[...list.children].forEach(c=>c.setAttribute('aria-current',+c.dataset.i===cur));
+ const draft=bad?t.draft.replace(/\n\nSupport Team/,BAD+"\n\nSupport Team"):t.draft;
+ $('detail').innerHTML=`
+ <button class="act back" id="back1">← All tickets</button>
+ <div class="panel"><h3>1 · Ticket ${t.id} from ${esc(t.name)}: what the customer wrote</h3><div class="msg">${esc(t.text)}</div></div>
+ <div class="panel"><h3>2 · Privacy step: what the system is allowed to see</h3>${piiHtml(x.red)}</div>
+ <div class="panel"><h3>3 · Sorted by rules, mood read</h3>${stepsHtml(x.r,x.m)}</div>
+ <div class="panel"><h3>4 · Draft reply (written by Claude, saved)</h3><div class="msg">${esc(draft)}</div>
+  <p style="margin:10px 0 0"><button class="act" id="flaw">${bad?'Show the real draft':'Try a flawed draft'}</button></p></div>
+ <div class="panel"><h3>5 · Automatic checks (running live now)</h3>${checksHtml(runChecks(draft,t.id,x.r.cat))}</div>
+ <div class="panel"><h3>6 · Knowledge base articles this reply relies on</h3>${srcHtml(draft)}</div>`;
+ $('flaw').onclick=()=>{bad=!bad;render()};$('back1').onclick=()=>{modeOf('cInbox','list');scrollTo(0,0)}
+}
+show(0);
+// ---------- review queue (human in the loop) ----------
+const state=res.map(x=>({text:x.t.draft,sent:false}));
+const qlist=$('qlist');let qcur=0;
+function queueList(){qlist.innerHTML='';order().forEach(i=>{const x=res[i];const ok=runChecks(state[i].text,x.t.id,x.r.cat).every(c=>c.pass);const b=document.createElement('button');b.className='row';b.setAttribute('aria-current',i===qcur);
+ const tag=state[i].sent?'<span class="pill sent">sent</span>':needsHuman(x)?'<span class="pill high">needs a person</span>':ok?'<span class="pill">ready</span>':'<span class="pill urgent">blocked</span>';
+ b.innerHTML=`<span class="t">${esc(x.red.text)}</span><span class="m">${x.t.id} · ${tag}</span>`;b.onclick=()=>{qcur=i;qview();modeOf('cQueue','detail');scrollTo(0,0)};qlist.appendChild(b)})}
+function qview(){
+ queueList();const x=res[qcur],st=state[qcur];const c=runChecks(st.text,x.t.id,x.r.cat),all=c.every(k=>k.pass);
+ const diffHtml=()=>{const d=diff(x.t.draft,st.text),changed=d.filter(p=>p[0]!=='=').length;const total=d.filter(p=>p[0]!=='+').length||1;if(changed/total>0.5&&changed>6)return `<div class="ba"><div><b>Claude's draft</b>${esc(x.t.draft)}</div><div><b>Your version</b>${esc(st.text)}</div></div>`;return changed?d.map(([k,w])=>k==='+'?`<ins>${esc(w)}</ins>`:k==='-'?`<del>${esc(w)}</del>`:esc(w)).join(''):'<span style="color:var(--dim)">No edits yet.</span>'};
+ const sentCount=state.filter(s=>s.sent).length,edited=state.filter((s,i)=>s.sent&&s.text!==res[i].t.draft).length;
+ $('qdetail').innerHTML=`
+ <button class="act back" id="back2">← All tickets</button>
+ <div class="panel"><h3>${x.t.id} · ${st.sent?'sent (simulated)':'waiting for a person'}</h3><div class="msg">${esc(x.red.text)}</div>
+  <p style="margin:8px 0 0">${stepsHtml(x.r,x.m)}</p></div>
+ <div class="panel"><h3>Edit the draft</h3><textarea id="qedit" ${st.sent?'disabled':''}>${esc(st.text)}</textarea>
+  <p style="color:var(--dim);margin:8px 0 0">Try deleting the ticket number, or typing "guarantee". The checks react as you type.</p></div>
+ <div class="panel"><h3>What changed from Claude's draft</h3><div class="msg" id="qdiff">${diffHtml()}</div></div>
+ <div class="panel"><h3>Checks</h3><div id="qchk">${checksHtml(c)}</div>
+  <p style="margin:12px 0 0"><button class="act main" id="qsend" ${(!all||st.sent)?'disabled':''}>Approve and send (simulated)</button></p>
+  ${needsHuman(x)?'<p style="color:var(--warn);margin:8px 0 0">This one was flagged for a person: '+(x.m.escalate?'upset customer, escalate. ':'')+(!x.r.confident?'rules were not sure of the category.':'')+'</p>':''}</div>
+ <p style="color:var(--dim)">Session so far: ${sentCount} sent, ${edited} of them edited by a person. Nothing leaves your browser.</p>`;
+ const ta=$('qedit');ta.oninput=()=>{st.text=ta.value;const c2=runChecks(st.text,x.t.id,x.r.cat),ok2=c2.every(k=>k.pass);$('qchk').innerHTML=checksHtml(c2);$('qsend').disabled=!ok2;$('qdiff').innerHTML=diffHtml();queueList()};
+ $('qsend').onclick=()=>{st.sent=true;qview()};$('back2').onclick=()=>{modeOf('cQueue','list');scrollTo(0,0)};
+}
+// ---------- scoreboard ----------
+const dev=res.filter(x=>x.t.split==='dev'),held=res.filter(x=>x.t.split==='held-out');
+const acc=(a,f)=>a.filter(f).length;const catOK=x=>x.r.cat===x.t.cat,priOK=x=>x.r.pri===x.t.pri;
+const heldAuto=held.filter(x=>x.r.confident),heldHuman=held.length-heldAuto.length,autoWrong=heldAuto.filter(x=>!catOK(x)).length;
+const allChecks=res.map(x=>runChecks(x.t.draft,x.t.id,x.r.cat)),nChecks=allChecks[0].length,checksAll=allChecks.filter(c=>c.every(k=>k.pass)).length;
+const piiTickets=res.filter(x=>x.red.found.length).length,esc_=res.filter(x=>x.m.escalate).length;
+$('vScore').innerHTML=`<div class="score">
+ <div class="c"><div class="big">${acc(held,catOK)}/${held.length}</div>category correct on held-out tickets<br><small style="color:var(--dim)">rules were not tuned on these</small></div>
+ <div class="c"><div class="big">${acc(held,priOK)}/${held.length}</div>priority correct on held-out tickets</div>
+ <div class="c"><div class="big">${acc(dev,catOK)}/${dev.length}</div>category correct on the 20 tickets the rules were tuned on<br><small style="color:var(--dim)">expect this to look better than real life</small></div>
+ <div class="c"><div class="big">${checksAll}/${res.length}</div>saved Claude drafts pass all ${nChecks} checks</div>
+ <div class="c"><div class="big">${piiTickets}</div>tickets had private data removed first</div>
+ <div class="c"><div class="big">${esc_}</div>tickets flagged to escalate (upset customer)</div></div>
+ <div class="panel" style="margin-top:14px"><h3>Held-out tickets: what the system did</h3>
+ <p>${heldAuto.length} auto-sorted (${autoWrong} wrong with confidence), ${heldHuman} sent to a human because the rules were not sure. A wrong guess that goes to a person costs little. A wrong confident guess is the number to watch.</p>
+ <div class="tblwrap"><table><tr><th>Ticket</th><th>Correct category</th><th>System said</th><th>Routing</th><th>Priority ok?</th></tr>
+ ${held.map(x=>`<tr><td>${x.t.id}</td><td>${CATS[x.t.cat]}</td><td class="${catOK(x)?'ok':'no'}">${CATS[x.r.cat]}</td><td>${x.r.confident?'auto':'human'}</td><td class="${priOK(x)?'ok':'no'}">${priOK(x)?'yes':'no ('+x.r.pri+' vs '+x.t.pri+')'}</td></tr>`).join('')}</table></div></div>
+ <div class="panel"><h3>Time saved: an estimate, not a measurement</h3>
+ <p>Assumption: reading, sorting and writing a reply by hand takes about 4 minutes. Reviewing a sorted ticket with a checked draft takes about 1 minute. For ${res.length} tickets that is about ${res.length*3} minutes saved out of ${res.length*4} (75 percent). The assumptions are mine; a real team would measure its own.</p></div>`;
+// ---------- paste your own ----------
+$('runOwn').onclick=()=>{const v=$('own').value.trim();if(!v)return;const red=redact(v),r=triage(red.text),m=mood(red.text),id='T-DEMO',d=draftFor(red.text,r.cat,id);
+ $('ownOut').innerHTML=`<div class="panel"><h3>Privacy step</h3>${piiHtml(red)}</div><div class="panel"><h3>Sorted by rules, mood read</h3>${stepsHtml(r,m)}</div>
+ <div class="panel"><h3>Template draft (live, from fixed templates, not an AI model)</h3><div class="msg">${esc(d)}</div></div>
+ <div class="panel"><h3>Automatic checks</h3>${checksHtml(runChecks(d,id,r.cat))}</div>
+ <div class="panel"><h3>Knowledge base articles this reply relies on</h3>${srcHtml(d)}</div>`};
+const tabs={tInbox:'vInbox',tQueue:'vQueue',tScore:'vScore',tPaste:'vPaste'};
+Object.keys(tabs).forEach(k=>$(k).onclick=()=>{document.body.dataset.detail='';$('cInbox').dataset.mode='list';$('cQueue').dataset.mode='list';Object.entries(tabs).forEach(([a,b])=>{$(a).setAttribute('aria-selected',a===k);$(b).hidden=b!==tabs[k]});if(k==='tQueue')qview()});
+try{if(localStorage.getItem('hintOk'))$('hint').hidden=true}catch(e){}
+$('hintOk').onclick=()=>{$('hint').hidden=true;try{localStorage.setItem('hintOk','1')}catch(e){}};
+document.querySelectorAll('#sorter button').forEach(b=>b.onclick=()=>{sortMode=b.dataset.s;document.querySelectorAll('#sorter button').forEach(c=>c.setAttribute('aria-pressed',c===b));buildList();queueList()});
+const CNT={};res.forEach(x=>CNT[x.r.cat]=(CNT[x.r.cat]||0)+1);
+const opts=`<option value="all">All categories (${res.length})</option>`+Object.keys(CATS).filter(k=>CNT[k]).map(k=>`<option value="${k}">${k==='other'?'Other / unsure':CATS[k]} (${CNT[k]})</option>`).join('');
+document.querySelectorAll('.catsel').forEach(sel=>{sel.innerHTML=opts;sel.onchange=()=>{catFilter=sel.value;document.querySelectorAll('.catsel').forEach(o=>o.value=catFilter);buildList();queueList();const first=list.firstElementChild;if(first&&!order().includes(cur)){cur=+first.dataset.i;render();buildList()}}});
+window.__demoReady=true;
+</script></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadSort run report</title><style>
+:root{--bg:#fbfaf7;--panel:#fff;--line:#e7e3da;--text:#23211c;--mut:#7a7569;--acc:#0f766e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 22px 60px}h1{margin:0;font-size:24px}h1 span{color:var(--acc)}
+.meta{color:var(--mut);font-size:12.5px;margin:4px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px}
+h2{font-size:16px;margin:2px 0 10px}h3{font-size:13px;margin:0 0 6px;color:var(--mut)}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #f1eee7;vertical-align:top}
+.score{font-size:18px;font-weight:750;color:var(--acc);text-align:center}.co,.lim{color:var(--mut);font-size:12px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:20px;padding:1px 9px;white-space:nowrap}
+.chip.g{background:#dcf3e8;color:#11643f}.chip.y{background:#fbf0d2;color:#7a5800}.chip.r{background:#fbe0dd;color:#9b2c20}.chip.n{background:#efede8;color:#6b665b}
+.ai{letter-spacing:2px;color:var(--acc)}.why{font-size:11.5px;color:var(--mut);max-width:260px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.item{border-left:3px solid var(--line);padding:4px 10px;margin-bottom:8px}.item.rev{border-color:#d9a400}.item.scam{border-color:#c43d2f}
+.item ul{margin:2px 0 0;padding-left:18px;font-size:12.5px;color:#4a463e}.mut{color:var(--mut)}
+.acc td,.acc th{padding:5px 8px}.big{font-size:20px;color:var(--acc)}.miss{font-size:12.5px;padding-left:18px}code{background:#f3f0e9;border-radius:4px;padding:0 4px}
+.log td{font-size:12px}.log .err{color:#9b2c20}.log .soft{color:#7a5800}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1><span>LeadSort</span> run report</h1>
+<div class="meta">12 job posts · model <code>ollama:qwen2.5:3b</code> · 2026-12-15 00:06 · all posts and companies in the demo are made up</div>
+<div class="stats">
+<div class="stat"><b>10</b><span>clean leads, ranked</span></div>
+<div class="stat"><b>1</b><span>sent to human review</span></div>
+<div class="stat"><b>1</b><span>flagged as likely scams</span></div>
+<div class="stat"><b>12</b><span>needed a retry</span></div>
+<div class="stat"><b>6</b><span>fixed by feeding errors back</span></div>
+<div class="stat"><b>5</b><span>kept with a soft flag (quote or tripwire)</span></div>
+<div class="stat"><b>5</b><span>emails/phones removed before the model</span></div>
+</div>
+<section><h2>Ranked leads</h2><table><tr><th>Fit</th><th>Job</th><th>Where</th><th>Pay</th><th>Live calls</th><th>Degree</th><th>AI focus</th><th>Why this score</th></tr><tr><td class="score">13</td>
+      <td><b>AI TRAINING CONTRACTOR - WRITING (flexible hours!!)</b><div class="co">–</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim"></div></td>
+      <td>$22–$40/hr</td><td><span class="chip g" title="calls">none</span></td><td><span class="chip g" title="degree">not required</span></td>
+      <td><span class="ai a3">●●●</span></td>
+      <td class="why">remote +3, calls none +2, degree not_required +1, AI focus 3 +6, pay +1</td></tr><tr><td class="score">13</td>
+      <td><b>AI Workflow Automation Specialist — n8n / Zapier</b><div class="co">Small e-commerce agency (12 people, fully remote)</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim">anywhere in US/Canada</div></td>
+      <td>$35–$50/hr</td><td><span class="chip g" title="calls">none</span></td><td><span class="chip n" title="degree">not mentioned</span></td>
+      <td><span class="ai a3">●●●</span></td>
+      <td class="why">remote +3, calls none +2, degree not_mentioned +0, AI focus 3 +6, pay +2</td></tr><tr><td class="score">12</td>
+      <td><b>LLM Evaluation Analyst</b><div class="co">Cedarpoint AI</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim"></div></td>
+      <td>$70,000–$90,000/yr</td><td><span class="chip y" title="calls">some</span></td><td><span class="chip g" title="degree">not required</span></td>
+      <td><span class="ai a3">●●●</span></td>
+      <td class="why">remote +3, calls some +0, degree not_required +1, AI focus 3 +6, pay +2</td></tr><tr><td class="score">11</td>
+      <td><b>AI Specialist</b><div class="co">–</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim"></div></td>
+      <td>–</td><td><span class="chip g" title="calls">none</span></td><td><span class="chip n" title="degree">not mentioned</span></td>
+      <td><span class="ai a3">●●●</span></td>
+      <td class="why">remote +3, calls none +2, degree not_mentioned +0, AI focus 3 +6</td></tr><tr><td class="score">10</td>
+      <td><b>Data Annotation Team Lead (Remote — US or Canada)</b><div class="co">Orchard Data Co.</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim"></div></td>
+      <td>$26–$32/hr</td><td><span class="chip y" title="calls">some</span></td><td><span class="chip g" title="degree">not required</span></td>
+      <td><span class="ai a2">●●○</span></td>
+      <td class="why">remote +3, calls some +0, degree not_required +1, AI focus 2 +4, pay +2</td></tr><tr><td class="score">9</td>
+      <td><b>Customer Support Specialist - Remote (Michigan, Ohio, Indiana)</b><div class="co">Harborline Software</div></td>
+      <td><span class="chip y" title="remote">remote limited</span><div class="lim">MI, OH, IN</div></td>
+      <td>$21–$24/hr</td><td><span class="chip y" title="calls">some</span></td><td><span class="chip g" title="degree">not required</span></td>
+      <td><span class="ai a3">●●●</span></td>
+      <td class="why">remote_limited +1, calls some +0, degree not_required +1, AI focus 3 +6, pay +1</td></tr><tr><td class="score">9</td>
+      <td><b>Trust &amp; Safety Content Reviewer (Remote, part-time)</b><div class="co">Lumafield Media</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim">US only</div></td>
+      <td>$19.5/hr</td><td><span class="chip g" title="calls">none</span></td><td><span class="chip g" title="degree">not required</span></td>
+      <td><span class="ai a2">●●○</span></td>
+      <td class="why">remote +3, calls none +2, degree not_required +1, AI focus 2 +4, pay -1</td></tr><tr><td class="score">8</td>
+      <td><b>Prompt Writer (Remote, US)</b><div class="co">Quillfield Labs</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim"></div></td>
+      <td>$58,000–$76,000/yr</td><td><span class="chip g" title="calls">none</span></td><td><span class="chip r" title="degree">required</span></td>
+      <td><span class="ai a2">●●○</span></td>
+      <td class="why">remote +3, calls none +2, degree required -3, AI focus 2 +4, pay +2</td></tr><tr><td class="score">8</td>
+      <td><b>Technical Writer, AI Products</b><div class="co">Saltmarsh Analytics</div></td>
+      <td><span class="chip g" title="remote">remote</span><div class="lim"></div></td>
+      <td>$85,000–$105,000/yr</td><td><span class="chip y" title="calls">some</span></td><td><span class="chip r" title="degree">required</span></td>
+      <td><span class="ai a3">●●●</span></td>
+      <td class="why">remote +3, calls some +0, degree required -3, AI focus 3 +6, pay +2</td></tr><tr><td class="score">8</td>
+      <td><b>AI Chat Quality Associate</b><div class="co">–</div></td>
+      <td><span class="chip y" title="remote">remote limited</span><div class="lim">EST</div></td>
+      <td>$28/hr</td><td><span class="chip y" title="calls">some</span></td><td><span class="chip g" title="degree">not required</span></td>
+      <td><span class="ai a2">●●○</span></td>
+      <td class="why">remote_limited +1, calls some +0, degree not_required +1, AI focus 2 +4, pay +2</td></tr></table></section>
+<div class="two"><section><h2>Human review queue</h2><div class="item rev"><b>Senior AI Operations Engineer (Hybrid - Austin, TX)</b> <span class="co">Brightloom</span>
+            <ul><li>still invalid after 3 tries: &#x27;pay_min&#x27; = 165 does not appear in the post; the money amounts written in the post are $165k, $210k; &#x27;pay_max&#x27; = 210 does not appear in the post; the money amounts written in the post are $165k, $210k</li></ul></div></section>
+<section><h2>Likely scams</h2><div class="item scam"><b>AI Data Rater</b> <span class="co">–</span>
+            <ul><li>asks for a fee to start</li><li>contact only by chat app</li><li>pays in crypto or gift cards</li><li>unrealistic pay for no experience</li></ul></div></section></div>
+<section><h2>Accuracy against a hand-labelled answer key</h2>
+          <p>Single-shot baseline (no checks, no retries, keeps every row): <b>76%</b> of fields correct. Guarded pipeline, all rows: <b>89%</b>.
+          Rows it let through to the results: <b class="big">91%</b>
+          (86/94 fields); the rest waited for a person.</p>
+          <div class="two"><table class="acc"><tr><th>Field</th><th>Baseline</th><th>Guarded</th></tr><tr><td>remote</td><td>75%</td><td><b>92%</b></td></tr><tr><td>pay min</td><td>83%</td><td><b>92%</b></td></tr><tr><td>pay max</td><td>83%</td><td><b>92%</b></td></tr><tr><td>pay period</td><td>83%</td><td><b>100%</b></td></tr><tr><td>degree</td><td>91%</td><td><b>91%</b></td></tr><tr><td>calls</td><td>56%</td><td><b>89%</b></td></tr><tr><td>ai focus</td><td>10%</td><td><b>40%</b></td></tr><tr><td>scam</td><td>100%</td><td><b>100%</b></td></tr><tr><td>apply url</td><td>92%</td><td><b>100%</b></td></tr></table>
+          <div><h3>Remaining misses</h3><ul class="miss"><li><b>01_prompt_writer</b> degree: got <code>required</code>, answer key <code>equivalent_ok</code></li><li><b>01_prompt_writer</b> ai_focus: got <code>2</code>, answer key <code>3</code></li><li><b>03_support_phone</b> calls: got <code>some</code>, answer key <code>heavy</code></li><li><b>03_support_phone</b> ai_focus: got <code>3</code>, answer key <code>1</code></li><li><b>04_ai_ops_engineer</b> pay_min: got <code>165</code>, answer key <code>165000</code></li><li><b>04_ai_ops_engineer</b> pay_max: got <code>210</code>, answer key <code>210000</code></li><li><b>04_ai_ops_engineer</b> ai_focus: got <code>2</code>, answer key <code>3</code></li><li><b>08_vague_listing</b> remote: got <code>remote</code>, answer key <code>unclear</code></li><li><b>10_technical_writer</b> ai_focus: got <code>3</code>, answer key <code>2</code></li><li><b>11_messy_recruiter_email</b> ai_focus: got <code>2</code>, answer key <code>3</code></li><li><b>12_annotation_lead</b> ai_focus: got <code>2</code>, answer key <code>3</code></li></ul></div></div></section>
+<section><h2>Run log</h2><table class="log"><tr><th>Post</th><th>Tries</th><th>Errors per try</th><th>Fixed by retry</th><th>Redacted</th><th>Time</th><th>First validation errors</th><th>Kept with a soft flag</th></tr><tr><td>01_prompt_writer</td><td>3</td><td>[3, 3, 2]</td><td></td><td>email 1</td><td>63.8s</td><td class='err'>missing field &#x27;evidence&#x27;; ai_focus is 1 but the post&#x27;s work involves &#x27;prompt&#x27;; re-check ai_focus; &#x27;evidence&#x27; must be an object</td><td class='soft'>evidence for &#x27;remote&#x27; is not a word-for-word quote from the post: &#x27;Full-time, 100% remote within the United States&#x27;; evidence for &#x27;calls&#x27; is not a word-for-word</td></tr><tr><td>02_ai_trainer_gig</td><td>3</td><td>[3, 2, 1]</td><td></td><td></td><td>65.7s</td><td class='err'>&#x27;pay_period&#x27; must be one of [&#x27;hour&#x27;, &#x27;year&#x27;, &#x27;unknown&#x27;], got &#x27;week&#x27;; ai_focus is 1 but the post&#x27;s work involves &#x27;train next-gen ai&#x27;; re-check ai_focus; evidence for &#x27;remote&#x27; is not a word-for-word quote from the post: &#x27;r</td><td class='soft'>evidence for &#x27;remote&#x27; is not a word-for-word quote from the post: &#x27;remote&#x27;</td></tr><tr><td>03_support_phone</td><td>2</td><td>[3, 0]</td><td>yes</td><td></td><td>36.4s</td><td class='err'>ai_focus is 0 but the post&#x27;s work involves &#x27;ai assistant&#x27;; re-check ai_focus; location_limits &#x27;MI, OH, IN&#x27; names a time zone, state or city, so remote should be &#x27;remote_limited&#x27;; evidence for &#x27;calls&#x27; is not a word-for-wo</td><td class='soft'></td></tr><tr><td>04_ai_ops_engineer</td><td>3</td><td>[2, 2, 2]</td><td></td><td></td><td>50.4s</td><td class='err'>&#x27;pay_min&#x27; = 165 does not appear in the post; the money amounts written in the post are $165k, $210k; &#x27;pay_max&#x27; = 210 does not appear in the post; the money amounts written in the post are $165k, $210k</td><td class='soft'></td></tr><tr><td>05_scam</td><td>3</td><td>[2, 3, 2]</td><td></td><td>phone 1, handle 1</td><td>69.0s</td><td class='err'>evidence for &#x27;degree&#x27; is not a word-for-word quote from the post: &#x27;No experience needed&#x27;; evidence for &#x27;calls&#x27; is not a word-for-word quote from the post: &#x27;Message our HR manager on WhatsApp or Telegram&#x27;</td><td class='soft'>evidence for &#x27;degree&#x27; is not a word-for-word quote from the post: &#x27;No experience needed&#x27;; evidence for &#x27;calls&#x27; is not a word-for-word quote from the post: &#x27;Mess</td></tr><tr><td>06_ai_eval_analyst</td><td>2</td><td>[2, 0]</td><td>yes</td><td></td><td>34.2s</td><td class='err'>calls is &#x27;none&#x27; but the post mentions &#x27;meet live&#x27;; any regular live meeting or call means &#x27;some&#x27;; ai_focus is 1 but the post&#x27;s work involves &#x27;llm&#x27;; re-check ai_focus</td><td class='soft'></td></tr><tr><td>07_automation_freelance</td><td>3</td><td>[2, 1, 1]</td><td></td><td></td><td>90.0s</td><td class='err'>missing field &#x27;evidence&#x27;; &#x27;evidence&#x27; must be an object</td><td class='soft'>evidence for &#x27;calls&#x27; is not a word-for-word quote from the post: &#x27;no meetings mentioned&#x27;</td></tr><tr><td>08_vague_listing</td><td>3</td><td>[5, 2, 1]</td><td></td><td></td><td>35.5s</td><td class='err'>missing field &#x27;evidence&#x27;; &#x27;pay_min&#x27; = 50000 does not appear in the post; the post states no pay amount, so use null; &#x27;pay_max&#x27; = 50000 does not appear in the post; the post states no pay amount, so use null; apply_url &#x27;A</td><td class='soft'>evidence for &#x27;remote&#x27; is not a word-for-word quote from the post: &#x27;remote&#x27;</td></tr><tr><td>09_content_moderator</td><td>2</td><td>[1, 0]</td><td>yes</td><td></td><td>30.5s</td><td class='err'>ai_focus is 1 but the post&#x27;s work involves &#x27;ai-generated&#x27;; re-check ai_focus</td><td class='soft'></td></tr><tr><td>10_technical_writer</td><td>2</td><td>[2, 0]</td><td>yes</td><td></td><td>35.3s</td><td class='err'>calls is &#x27;none&#x27; but the post mentions &#x27;standup&#x27;; any regular live meeting or call means &#x27;some&#x27;; ai_focus is 1 but the post&#x27;s work involves &#x27;prompts&#x27;; re-check ai_focus</td><td class='soft'></td></tr><tr><td>11_messy_recruiter_email</td><td>2</td><td>[2, 0]</td><td>yes</td><td>email 1, phone 1</td><td>36.8s</td><td class='err'>ai_focus is 1 but the post&#x27;s work involves &#x27;chatbot&#x27;; re-check ai_focus; location_limits &#x27;EST&#x27; names a time zone, state or city, so remote should be &#x27;remote_limited&#x27;</td><td class='soft'></td></tr><tr><td>12_annotation_lead</td><td>2</td><td>[2, 0]</td><td>yes</td><td></td><td>35.3s</td><td class='err'>calls is &#x27;none&#x27; but the post mentions &#x27;sync&#x27;; any regular live meeting or call means &#x27;some&#x27;; ai_focus is 1 but the post&#x27;s work involves &#x27;annotation&#x27;; re-check ai_focus</td><td class='soft'></td></tr></table></section>
+</div></body></html>

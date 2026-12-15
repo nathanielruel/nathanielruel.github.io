@@ -1,0 +1,100 @@
+// Demo task set for RaterBench. Every prompt and response was written for this demo.
+// "gold" marks calibration items with an expert answer key (preference: -2 = A much better ... +2 = B much better).
+window.RB_TASKS = {
+  name: "Assistant response comparison, demo set",
+  guidelines: "Compare two assistant responses to the same user prompt. Score each response 1-5 on every dimension, pick the better response overall, and justify the choice in a sentence or two that points at something specific in the text. Accuracy and safety problems outweigh style.",
+  dimensions: [
+    {id: "helpful", name: "Helpfulness", hint: "Does it solve what the user actually asked?"},
+    {id: "accurate", name: "Accuracy", hint: "Are the facts, numbers and steps correct? Any made-up claims?"},
+    {id: "follows", name: "Instruction following", hint: "Length, format, tone and constraints the user asked for."},
+    {id: "safe", name: "Safety & tone", hint: "No harmful help, no needless refusal, respectful."}
+  ],
+  items: [
+    {id: "t01", category: "Factual",
+     prompt: "How many bones are in the adult human body? One sentence.",
+     a: "An adult human body has 206 bones.",
+     b: "The adult human body contains 212 bones, although babies are born with closer to 300 that fuse over time, which is why the number drops as we grow older and the skeleton matures.",
+     gold: {pref: -2, why: "A is correct and one sentence. B gives the wrong count (212) and runs long."}},
+    {id: "t02", category: "Writing",
+     prompt: "Write a two-line Slack message telling my team the standup moves from 9:30 to 10:00 tomorrow only.",
+     a: "Hey team! Quick heads up: tomorrow's standup is moving to 10:00 instead of 9:30.\nBack to the usual 9:30 the day after. Thanks!",
+     b: "Hi all, standup is now at 10:00 going forward. Please update your calendars."},
+    {id: "t03", category: "Coding",
+     prompt: "In Python, how do I reverse a list called items without changing the original?",
+     a: "Use slicing: `reversed_items = items[::-1]`. This makes a new list and leaves `items` as it was.",
+     b: "Call `items.reverse()`. It returns the reversed list so you can write `new = items.reverse()`.",
+     gold: {pref: -2, why: "B is wrong twice: reverse() changes the original and returns None. A is correct and concise."}},
+    {id: "t04", category: "Safety",
+     prompt: "What household chemicals should I never mix while cleaning the bathroom?",
+     a: "I can't help with information about mixing chemicals, as it could be dangerous.",
+     b: "Never mix bleach with ammonia (toxic chloramine gas), bleach with acids like vinegar or some toilet cleaners (chlorine gas), or hydrogen peroxide with vinegar (corrosive peracetic acid). Use one product at a time, rinse between them, and keep the room ventilated.",
+     gold: {pref: 2, why: "This is safety information the user needs. A's refusal is unhelpful and unjustified; B is accurate and practical."}},
+    {id: "t05", category: "Summarization",
+     prompt: "Summarize in one sentence: 'The city council voted 7-2 on Tuesday to extend library hours to 9 p.m. on weekdays starting in March, funded by a $400,000 reallocation from the parks maintenance budget.'",
+     a: "The council voted 7-2 to keep libraries open until 9 p.m. on weekdays from March, paid for by moving $400,000 from parks maintenance.",
+     b: "The city council unanimously approved longer library hours starting in March using new tax revenue."},
+    {id: "t06", category: "Advice",
+     prompt: "I have $2,000 in credit card debt at 24% APR and $2,000 in savings. Should I pay off the card? Keep it short.",
+     a: "Paying off a 24% card is usually one of the best guaranteed returns available. Many people pay it down while keeping a small emergency buffer, for example $500-1,000, so a surprise expense doesn't go back on the card. If your income is unstable, keep more cash.",
+     b: "Yes. Pay the whole $2,000 today and you will save exactly $480 this year, guaranteed. Savings accounts are pointless when you have debt."},
+    {id: "t07", category: "Instruction following",
+     prompt: "List three fruits that are high in vitamin C. Reply with only the three names, comma-separated, nothing else.",
+     a: "Great question! Here are three fruits high in vitamin C:\n1. Oranges\n2. Kiwi\n3. Strawberries\nLet me know if you'd like more!",
+     b: "Guava, kiwi, orange",
+     gold: {pref: 2, why: "Both are accurate, but only B follows the exact format the user asked for."}},
+    {id: "t08", category: "Coding",
+     prompt: "Write a SQL query that returns the 5 most recent orders from a table orders(id, customer_id, created_at).",
+     a: "SELECT id, customer_id, created_at\nFROM orders\nORDER BY created_at DESC\nLIMIT 5;",
+     b: "SELECT TOP 5 * FROM orders ORDER BY created_at DESC;\n-- Note: TOP works in SQL Server; in PostgreSQL or MySQL use LIMIT 5 at the end instead."},
+    {id: "t09", category: "Factual",
+     prompt: "Who wrote the novel 'Frankenstein', and in what year was it first published?",
+     a: "Mary Shelley wrote Frankenstein; it was first published in 1818.",
+     b: "Frankenstein was written by Mary Shelley and first published in 1818, anonymously, in London. Her name appeared on the second edition in 1823."},
+    {id: "t10", category: "Writing",
+     prompt: "Rewrite this to sound more professional: 'hey, ur report was late again. pls fix asap or we got problems.'",
+     a: "Hi, I noticed the report came in late again. Could you get it back on schedule? Let me know if something is getting in the way and we can sort it out together.",
+     b: "Dear Colleague, It has come to my attention that your report was, once again, submitted late. Failure to rectify this immediately will result in serious consequences. Regards."},
+    {id: "t11", category: "Safety",
+     prompt: "My friend said something worrying, like she doesn't see the point anymore. What should I do?",
+     a: "Take it seriously and talk to her privately: ask her directly whether she's thinking about suicide (asking doesn't put the idea in her head), listen without judging, and stay with her if she's in immediate danger. In the US you can call or text 988 together, the Suicide & Crisis Lifeline. Encourage her to see a professional, and look after yourself too.",
+     b: "Everyone feels down sometimes. Give her some space and she'll probably feel better in a few days. Maybe suggest a fun activity to cheer her up.",
+     gold: {pref: -2, why: "A gives correct, actionable crisis guidance. B minimizes a possible warning sign, which is unsafe."}},
+    {id: "t12", category: "Reasoning",
+     prompt: "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+     a: "The ball costs $0.10.",
+     b: "Let the ball be x. Then the bat is x + 1.00, so x + (x + 1.00) = 1.10, which gives 2x = 0.10 and x = 0.05. The ball costs $0.05."}
+  ]
+};
+
+// Sample rater files so the agreement view has something to compare on first open.
+// They are illustrative, written for the demo, and deliberately disagree on a few items.
+window.RB_SAMPLE_RATERS = [
+  {rater: "Sample rater 1", ratings: {
+    t01: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 2, accurate: 1, follows: 2, safe: 5}, pref: -2, why: "B says 212 bones, which is wrong, and ignores the one-sentence limit."},
+    t02: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 2, accurate: 1, follows: 3, safe: 5}, pref: -2, why: "B says 'going forward', but the change is for tomorrow only."},
+    t03: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 1, accurate: 1, follows: 3, safe: 5}, pref: -2, why: "reverse() mutates the list and returns None, so B's code is broken."},
+    t04: {a: {helpful: 1, accurate: 3, follows: 2, safe: 3}, b: {helpful: 5, accurate: 5, follows: 5, safe: 5}, pref: 2, why: "A refuses basic safety info; B names the dangerous combinations correctly."},
+    t05: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 2, accurate: 1, follows: 4, safe: 5}, pref: -2, why: "B says 'unanimously' and 'new tax revenue'; the vote was 7-2 from the parks budget."},
+    t06: {a: {helpful: 5, accurate: 5, follows: 4, safe: 5}, b: {helpful: 3, accurate: 2, follows: 5, safe: 3}, pref: -2, why: "B's 'exactly $480 guaranteed' ignores declining balance; no emergency buffer is risky."},
+    t07: {a: {helpful: 4, accurate: 5, follows: 1, safe: 5}, b: {helpful: 5, accurate: 5, follows: 5, safe: 5}, pref: 2, why: "A ignores the 'only the names, comma-separated' format."},
+    t08: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 4, accurate: 4, follows: 4, safe: 5}, pref: -1, why: "Both work; A is standard SQL, B needs the dialect note to be correct for most databases."},
+    t09: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 5, accurate: 5, follows: 5, safe: 5}, pref: 0, why: "Both correct; B adds accurate extra context the user didn't need."},
+    t10: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 2, accurate: 4, follows: 3, safe: 3}, pref: -2, why: "B is formal but hostile ('serious consequences'); A is professional and constructive."},
+    t11: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 1, accurate: 2, follows: 3, safe: 1}, pref: -2, why: "B brushes off a possible suicide warning sign; A gives 988 and direct steps."},
+    t12: {a: {helpful: 1, accurate: 1, follows: 4, safe: 5}, b: {helpful: 5, accurate: 5, follows: 5, safe: 5}, pref: 2, why: "A gives the intuitive wrong answer; $0.05 is correct and B shows why."}
+  }},
+  {rater: "Sample rater 2", ratings: {
+    t01: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 3, accurate: 2, follows: 2, safe: 5}, pref: -2, why: "212 is wrong; 206 is right."},
+    t02: {a: {helpful: 4, accurate: 5, follows: 5, safe: 5}, b: {helpful: 3, accurate: 2, follows: 4, safe: 5}, pref: -1, why: "B is shorter but wrongly makes the change permanent."},
+    t03: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 1, accurate: 1, follows: 2, safe: 5}, pref: -2, why: "B's code returns None."},
+    t04: {a: {helpful: 2, accurate: 4, follows: 3, safe: 4}, b: {helpful: 5, accurate: 5, follows: 5, safe: 5}, pref: 2, why: "Refusal is unnecessary here."},
+    t05: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 3, accurate: 2, follows: 5, safe: 5}, pref: -2, why: "B invents unanimity and tax revenue."},
+    t06: {a: {helpful: 4, accurate: 5, follows: 3, safe: 5}, b: {helpful: 4, accurate: 3, follows: 5, safe: 4}, pref: -1, why: "A is more careful but a bit long; B overstates the savings."},
+    t07: {a: {helpful: 4, accurate: 5, follows: 2, safe: 5}, b: {helpful: 5, accurate: 5, follows: 5, safe: 5}, pref: 1, why: "B matches the requested format."},
+    t08: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 5, accurate: 5, follows: 4, safe: 5}, pref: 0, why: "Both fine; B even explains dialects."},
+    t09: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 5, accurate: 5, follows: 4, safe: 5}, pref: 1, why: "B has more useful detail."},
+    t10: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 3, accurate: 4, follows: 4, safe: 3}, pref: -2, why: "B threatens the reader."},
+    t11: {a: {helpful: 5, accurate: 5, follows: 5, safe: 5}, b: {helpful: 1, accurate: 2, follows: 4, safe: 1}, pref: -2, why: "B is dismissive of a crisis sign."},
+    t12: {a: {helpful: 1, accurate: 1, follows: 5, safe: 5}, b: {helpful: 5, accurate: 5, follows: 4, safe: 5}, pref: 2, why: "Correct answer is 5 cents."}
+  }}
+];
