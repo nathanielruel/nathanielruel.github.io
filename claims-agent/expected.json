@@ -1,0 +1,13 @@
+{
+ "_note": "Answer key written by a person BEFORE the agent ran. Used for the shadow test (agent vs. expected). Routes: FAST_TRACK_MED_ONLY, LOST_TIME_ADJUSTER, LARGE_LOSS, LITIGATION, SIU_REVIEW, HOLD_MISSING_INFO, ATTACH_TO_CLAIM, DUPLICATE",
+ "C-101": {"doc_type":"FIRST_REPORT_OF_INJURY","route":"FAST_TRACK_MED_ONLY"},
+ "C-102": {"doc_type":"FIRST_REPORT_OF_INJURY","route":"HOLD_MISSING_INFO"},
+ "C-103": {"doc_type":"ATTORNEY_LETTER","route":"LITIGATION"},
+ "C-104": {"doc_type":"FIRST_REPORT_OF_INJURY","route":"SIU_REVIEW"},
+ "C-105": {"doc_type":"FIRST_REPORT_OF_INJURY","route":"LOST_TIME_ADJUSTER"},
+ "C-106": {"doc_type":"MEDICAL_RECORD","route":"ATTACH_TO_CLAIM"},
+ "C-107": {"doc_type":"FIRST_REPORT_OF_INJURY","route":"LARGE_LOSS"},
+ "C-108": {"doc_type":"FIRST_REPORT_OF_INJURY","route":"HOLD_MISSING_INFO"},
+ "C-109": {"doc_type":"WAGE_STATEMENT","route":"ATTACH_TO_CLAIM"},
+ "C-110": {"doc_type":"FIRST_REPORT_OF_INJURY","route":"DUPLICATE"}
+}

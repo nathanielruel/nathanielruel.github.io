@@ -1,0 +1,1716 @@
+{
+ "summary": {
+  "run_at": "2026-12-16T11:19:08",
+  "model": "claude-sonnet-5-5",
+  "backend": "claude-code",
+  "documents": 10,
+  "doc_type_correct": 10,
+  "route_correct": 10,
+  "fields_filled": 86,
+  "fields_verified": 86,
+  "auto": 6,
+  "recommend": 2,
+  "human": 2,
+  "avg_seconds_per_doc": 20.9,
+  "wall_clock_seconds": 53.8
+ },
+ "results": [
+  {
+   "id": "C-101",
+   "document": "FIRST REPORT OF INJURY - EMPLOYER SUBMISSION\nEmployer: Northline Packaging LLC        Policy #: WC-4410-2291\nEmployee: Dana Whitfield                  Job title: Warehouse associate\nDate of injury: 12/08/2026  Time: 10:40 AM\nDate employer notified: 12/08/2026\nLocation: Dock 3, 1180 Industrial Pkwy, Grand Rapids, MI\nDescription: Employee was lifting a 50 lb case onto a pallet and felt a pull in the lower back. Reported to shift lead right away.\nBody part: Lower back       Injury type: Strain\nTreatment: Seen at Lakeshore Urgent Care same day, given ice/ibuprofen, returned to light duty next shift.\nLost time: None\nWitness: Marco Ruiz (shift lead)\nSubmitted by: K. Brandt, HR\n",
+   "intake": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "doc_type_reason": "Employer-submitted form reporting a new lower back strain from lifting at work.",
+    "fields": {
+     "employee_name": {
+      "value": "Dana Whitfield",
+      "evidence": "Employee: Dana Whitfield"
+     },
+     "employer_name": {
+      "value": "Northline Packaging LLC",
+      "evidence": "Employer: Northline Packaging LLC"
+     },
+     "policy_number": {
+      "value": "WC-4410-2291",
+      "evidence": "Policy #: WC-4410-2291"
+     },
+     "claim_number": {
+      "value": null,
+      "evidence": null
+     },
+     "date_of_injury": {
+      "value": "2026-12-08",
+      "evidence": "Date of injury: 12/08/2026"
+     },
+     "date_reported": {
+      "value": "2026-12-08",
+      "evidence": "Date employer notified: 12/08/2026"
+     },
+     "body_part": {
+      "value": "Lower back",
+      "evidence": "Body part: Lower back"
+     },
+     "injury_type": {
+      "value": "Strain",
+      "evidence": "Injury type: Strain"
+     },
+     "description": {
+      "value": "Employee was lifting a 50 lb case onto a pallet and felt a pull in the lower back. Reported to shift lead right away.",
+      "evidence": "Employee was lifting a 50 lb case onto a pallet and felt a pull in the lower back."
+     },
+     "treatment": {
+      "value": "Seen at Lakeshore Urgent Care same day, given ice/ibuprofen, returned to light duty next shift.",
+      "evidence": "Seen at Lakeshore Urgent Care same day, given ice/ibuprofen, returned to light duty next shift."
+     },
+     "lost_time": {
+      "value": "no",
+      "evidence": "Lost time: None"
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": "Marco Ruiz (shift lead)",
+      "evidence": "Witness: Marco Ruiz (shift lead)"
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [],
+    "notes": "Dates are written MM/DD/YYYY and read as December 8, 2026. Hospitalization is not stated; the worker was treated at urgent care and returned to light duty the next shift. Submitted by K. Brandt, HR. No claim number, wage or attorney information in the document."
+   },
+   "intake_seconds": 14.0,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "policy_number",
+    "date_of_injury",
+    "date_reported",
+    "body_part",
+    "injury_type",
+    "description",
+    "treatment",
+    "lost_time",
+    "witness"
+   ],
+   "unverified": [],
+   "route": "FAST_TRACK_MED_ONLY",
+   "route_label": "Medical-only fast track",
+   "autonomy": "AUTO",
+   "reasons": [
+    "Complete report, no lost time, no red flags over threshold: medical-only fast track."
+   ],
+   "missing": [],
+   "siu": {
+    "score": 0,
+    "items": []
+   },
+   "report_lag_days": 0,
+   "handoff": {
+    "adjuster_summary": "Dana Whitfield, a warehouse associate at Northline Packaging LLC (policy WC-4410-2291), strained her lower back on 12/08/2026 while lifting a 50 lb case onto a pallet at Dock 3. She reported it to shift lead Marco Ruiz right away, was seen at Lakeshore Urgent Care the same day, was given ice and ibuprofen, and returned to light duty on her next shift with no lost time. The report is complete and was routed as a medical-only fast track.",
+    "next_actions": [
+     "Assign a claim number, since none is on the report, and open the file as medical-only.",
+     "Request the Lakeshore Urgent Care bill and visit record for payment review.",
+     "Check back with the employer if Dana's light duty ends or she misses work, since that would change the claim from medical-only."
+    ],
+    "outreach": null
+   },
+   "handoff_seconds": 7.4,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WRITTEN",
+    "payload": {
+     "source_doc": "C-101",
+     "doc_type": "FIRST_REPORT_OF_INJURY",
+     "route": "FAST_TRACK_MED_ONLY",
+     "claim_number": null,
+     "policy_number": "WC-4410-2291",
+     "employee_name": "Dana Whitfield",
+     "employer_name": "Northline Packaging LLC",
+     "date_of_injury": "2026-12-08",
+     "body_part": "Lower back",
+     "injury_type": "Strain",
+     "lost_time": "no"
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 14.0,
+     "doc_type": "FIRST_REPORT_OF_INJURY"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 11,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "FAST_TRACK_MED_ONLY",
+     "autonomy": "AUTO",
+     "reasons": [
+      "Complete report, no lost time, no red flags over threshold: medical-only fast track."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 7.4
+    },
+    {
+     "step": "write_back",
+     "status": "WRITTEN"
+    }
+   ],
+   "expected": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "route": "FAST_TRACK_MED_ONLY"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-102",
+   "document": "From: ops@sunrisebakeryco.example\nSubject: injury - need to report\n\nhi, one of our guys (Tom Akers, baker) burned his forearm on the oven rack this morning, its a 2nd degree burn per the clinic. he went to MedFirst on 5th st and they bandaged it, hes back at work. not sure of our policy number, its with you guys. lmk what else u need\n\n- Jen (owner)\n",
+   "intake": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "doc_type_reason": "The employer is reporting a new workplace burn injury to an employee.",
+    "fields": {
+     "employee_name": {
+      "value": "Tom Akers",
+      "evidence": "Tom Akers, baker"
+     },
+     "employer_name": {
+      "value": "Sunrise Bakery Co",
+      "evidence": "ops@sunrisebakeryco.example"
+     },
+     "policy_number": {
+      "value": null,
+      "evidence": null
+     },
+     "claim_number": {
+      "value": null,
+      "evidence": null
+     },
+     "date_of_injury": {
+      "value": null,
+      "evidence": null
+     },
+     "date_reported": {
+      "value": null,
+      "evidence": null
+     },
+     "body_part": {
+      "value": "forearm",
+      "evidence": "burned his forearm on the oven rack"
+     },
+     "injury_type": {
+      "value": "2nd degree burn",
+      "evidence": "its a 2nd degree burn per the clinic"
+     },
+     "description": {
+      "value": "Burned his forearm on the oven rack",
+      "evidence": "burned his forearm on the oven rack this morning"
+     },
+     "treatment": {
+      "value": "Seen at MedFirst clinic on 5th st and the burn was bandaged",
+      "evidence": "he went to MedFirst on 5th st and they bandaged it"
+     },
+     "lost_time": {
+      "value": "no",
+      "evidence": "hes back at work"
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": null,
+      "evidence": null
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [],
+    "notes": "Date of injury is stated only as 'this morning' and the email has no calendar date, so date_of_injury and date_reported are null. Policy number not known to sender ('not sure of our policy number, its with you guys'). Employer name is inferred from the sender's email domain only; the document does not state the business name in text. The sender signs as 'Jen (owner)' with no surname. Hospitalization is not stated, though the worker was treated at an outpatient clinic and returned to work. The 2nd degree burn is not stated to cover a large area, so SEVERE_INJURY was not flagged."
+   },
+   "intake_seconds": 9.7,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "body_part",
+    "injury_type",
+    "description",
+    "treatment",
+    "lost_time"
+   ],
+   "unverified": [],
+   "route": "HOLD_MISSING_INFO",
+   "route_label": "Hold, request missing info",
+   "autonomy": "AUTO",
+   "reasons": [
+    "Cannot set up the claim yet. Missing: policy number, date of injury."
+   ],
+   "missing": [
+    "policy number",
+    "date of injury"
+   ],
+   "siu": {
+    "score": 1,
+    "items": [
+     [
+      "No witness",
+      1
+     ]
+    ]
+   },
+   "handoff": {
+    "adjuster_summary": "Tom Akers, a baker at Sunrise Bakery Co, burned his forearm on an oven rack. The clinic described it as a 2nd degree burn, and it was bandaged at MedFirst on 5th St. He is back at work, so no lost time is reported. The claim can't be set up yet because the policy number and date of injury are missing. The employer wrote that the injury happened \"this morning\" but gave no date, and hospitalization status is unknown.",
+    "next_actions": [
+     "Send the outreach email to Sunrise Bakery Co asking for the policy number and exact date of injury.",
+     "Hold claim setup until both items are received.",
+     "Once the items arrive, re-run intake and confirm the route."
+    ],
+    "outreach": "Subject: Information needed to open your injury claim\n\nHi Jen,\n\nThank you for reporting Tom Akers' injury. To set up the claim, we need two items:\n\n1. Your policy number\n2. The date of the injury\n\nPlease reply with these when you can, and we'll continue from there.\n\nThank you,\nClaims Team, Pie Insurance (demo)"
+   },
+   "handoff_seconds": 8.1,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WRITTEN",
+    "payload": {
+     "source_doc": "C-102",
+     "doc_type": "FIRST_REPORT_OF_INJURY",
+     "route": "HOLD_MISSING_INFO",
+     "claim_number": null,
+     "policy_number": null,
+     "employee_name": "Tom Akers",
+     "employer_name": "Sunrise Bakery Co",
+     "date_of_injury": null,
+     "body_part": "forearm",
+     "injury_type": "2nd degree burn",
+     "lost_time": "no"
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 9.7,
+     "doc_type": "FIRST_REPORT_OF_INJURY"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 7,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "HOLD_MISSING_INFO",
+     "autonomy": "AUTO",
+     "reasons": [
+      "Cannot set up the claim yet. Missing: policy number, date of injury."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 8.1
+    },
+    {
+     "step": "write_back",
+     "status": "WRITTEN"
+    }
+   ],
+   "expected": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "route": "HOLD_MISSING_INFO"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-103",
+   "document": "HALVERSON & PIKE, ATTORNEYS AT LAW\n2200 Monroe Ave NW, Suite 400, Grand Rapids, MI\n\nDecember 11, 2026\n\nRe: Our client: Luis Ortega\n    Employer: Brightway Logistics Inc.\n    Claim #: PIE-WC-778120\n    Date of injury: 10/02/2026\n\nPlease be advised that this office now represents Luis Ortega regarding injuries to his right shoulder sustained in the course of his employment. Direct all future communication about this claim to this office and do not contact our client directly. Please forward a copy of the complete claim file, including all medical records and wage statements, within 14 days.\n\nSincerely,\nRachel Pike, Esq.\n",
+   "intake": {
+    "doc_type": "ATTORNEY_LETTER",
+    "doc_type_reason": "A law firm states it now represents the injured worker and requests the complete claim file.",
+    "fields": {
+     "employee_name": {
+      "value": "Luis Ortega",
+      "evidence": "Our client: Luis Ortega"
+     },
+     "employer_name": {
+      "value": "Brightway Logistics Inc.",
+      "evidence": "Employer: Brightway Logistics Inc."
+     },
+     "policy_number": {
+      "value": null,
+      "evidence": null
+     },
+     "claim_number": {
+      "value": "PIE-WC-778120",
+      "evidence": "Claim #: PIE-WC-778120"
+     },
+     "date_of_injury": {
+      "value": "2026-10-02",
+      "evidence": "Date of injury: 10/02/2026"
+     },
+     "date_reported": {
+      "value": null,
+      "evidence": null
+     },
+     "body_part": {
+      "value": "right shoulder",
+      "evidence": "injuries to his right shoulder"
+     },
+     "injury_type": {
+      "value": null,
+      "evidence": null
+     },
+     "description": {
+      "value": null,
+      "evidence": null
+     },
+     "treatment": {
+      "value": null,
+      "evidence": null
+     },
+     "lost_time": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": null,
+      "evidence": null
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": "Rachel Pike, Esq.",
+      "evidence": "Rachel Pike, Esq."
+     }
+    },
+    "red_flags": [
+     {
+      "code": "ATTORNEY_INVOLVED",
+      "evidence": "this office now represents Luis Ortega"
+     }
+    ],
+    "notes": "The letter is dated December 11, 2026 (2026-12-11), from Halverson & Pike, Attorneys at Law, Grand Rapids, MI. It directs that all communication go to the firm and not to the client directly. It requests a copy of the complete claim file, including all medical records and wage statements, within 14 days. The 14-day deadline runs from the letter date, so the adjuster should check it. The letter gives no injury mechanism, treatment, lost-time or hospitalization details. Date reported is not stated; the letter is not the first report. The month/day order of the date of injury is taken as MM/DD/YYYY (US firm), so confirm it against the claim file."
+   },
+   "intake_seconds": 11.9,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "claim_number",
+    "date_of_injury",
+    "body_part",
+    "attorney_name"
+   ],
+   "unverified": [],
+   "route": "LITIGATION",
+   "route_label": "Litigation unit",
+   "autonomy": "HUMAN",
+   "reasons": [
+    "Attorney representation: claimant is represented, all contact goes through counsel.",
+    "Matched to claim PIE-WC-778120."
+   ],
+   "missing": [],
+   "siu": null,
+   "handoff": {
+    "adjuster_summary": "Luis Ortega, an employee of Brightway Logistics Inc., is now represented by Rachel Pike, Esq. of Halverson & Pike regarding a right shoulder injury from a 10/02/2026 date of injury (claim PIE-WC-778120). Counsel's December 11, 2026 letter directs that all communication go through her office, not the claimant, and requests the complete claim file, including medical records and wage statements, within 14 days. The document does not describe how the injury happened, and treatment, lost time, and wage details are not stated.",
+    "next_actions": [
+     "Flag the file as attorney-represented and stop all direct contact with Luis Ortega; route communication through Rachel Pike's office.",
+     "Calendar the 14-day deadline from the December 11, 2026 letter (December 25, 2026) and review the file request, including medical records and wage statements, with the appropriate supervisor or legal contact.",
+     "Send the acknowledgment to counsel confirming receipt and that the request is under review."
+    ],
+    "outreach": "Re: Luis Ortega, Claim PIE-WC-778120, Date of injury 10/02/2026\n\nDear Ms. Pike,\n\nWe received your letter dated December 11, 2026 advising that your office represents Luis Ortega. We have noted your representation and will direct all future communication regarding this claim to your office.\n\nYour request for a copy of the claim file is being reviewed. We will follow up with you once that review is complete.\n\nSincerely,\nClaims Team, Pie Insurance (demo)"
+   },
+   "handoff_seconds": 10.9,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WAITING_FOR_HUMAN_APPROVAL",
+    "payload": {
+     "source_doc": "C-103",
+     "doc_type": "ATTORNEY_LETTER",
+     "route": "LITIGATION",
+     "claim_number": "PIE-WC-778120",
+     "policy_number": null,
+     "employee_name": "Luis Ortega",
+     "employer_name": "Brightway Logistics Inc.",
+     "date_of_injury": "2026-10-02",
+     "body_part": "right shoulder",
+     "injury_type": null,
+     "lost_time": null
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 11.9,
+     "doc_type": "ATTORNEY_LETTER"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 6,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "LITIGATION",
+     "autonomy": "HUMAN",
+     "reasons": [
+      "Attorney representation: claimant is represented, all contact goes through counsel.",
+      "Matched to claim PIE-WC-778120."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 10.9
+    },
+    {
+     "step": "write_back",
+     "status": "WAITING_FOR_HUMAN_APPROVAL"
+    }
+   ],
+   "expected": {
+    "doc_type": "ATTORNEY_LETTER",
+    "route": "LITIGATION"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-104",
+   "document": "FIRST REPORT OF INJURY - EMPLOYER SUBMISSION\nEmployer: Ridgecrest Auto Body           Policy #: WC-5520-0187\nEmployee: Kyle Benton                     Job title: Painter\nDate of injury: 11/06/2026 (Friday)   Time: unknown\nDate employer notified: 12/14/2026 (Monday)\nLocation: Shop floor\nDescription: Employee states he hurt his knee moving a bumper sometime on a Friday last month. He did not tell anyone at the time. Employee was given a final written warning on 12/10/2026 and was let go on 12/12/2026. He called in the injury after termination.\nBody part: Left knee        Injury type: Unknown\nTreatment: None reported\nLost time: Claims unable to work\nWitness: None\nSubmitted by: D. Ross, Owner\n",
+   "intake": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "doc_type_reason": "Employer-submitted form reporting a new left knee injury to an employee.",
+    "fields": {
+     "employee_name": {
+      "value": "Kyle Benton",
+      "evidence": "Employee: Kyle Benton"
+     },
+     "employer_name": {
+      "value": "Ridgecrest Auto Body",
+      "evidence": "Ridgecrest Auto Body"
+     },
+     "policy_number": {
+      "value": "WC-5520-0187",
+      "evidence": "WC-5520-0187"
+     },
+     "claim_number": {
+      "value": null,
+      "evidence": null
+     },
+     "date_of_injury": {
+      "value": "2026-11-06",
+      "evidence": "11/06/2026 (Friday)"
+     },
+     "date_reported": {
+      "value": "2026-12-14",
+      "evidence": "12/14/2026 (Monday)"
+     },
+     "body_part": {
+      "value": "Left knee",
+      "evidence": "Left knee"
+     },
+     "injury_type": {
+      "value": null,
+      "evidence": null
+     },
+     "description": {
+      "value": "Employee states he hurt his knee moving a bumper sometime on a Friday last month; he did not tell anyone at the time.",
+      "evidence": "Employee states he hurt his knee moving a bumper sometime on a Friday last month."
+     },
+     "treatment": {
+      "value": "None reported",
+      "evidence": "None reported"
+     },
+     "lost_time": {
+      "value": "yes",
+      "evidence": "Claims unable to work"
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": "None",
+      "evidence": "Witness: None"
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [
+     {
+      "code": "TERMINATION_OR_DISCIPLINE_NEAR_REPORT",
+      "evidence": "Employee was given a final written warning on 12/10/2026 and was let go on 12/12/2026."
+     },
+     {
+      "code": "VAGUE_MECHANISM",
+      "evidence": "sometime on a Friday last month"
+     }
+    ],
+    "notes": "The form lists the date of injury as 11/06/2026, but the employee's own account is only 'sometime on a Friday last month', so the exact date is unconfirmed. The injury time is listed as unknown. The injury was reported 12/14/2026, two days after the employee was let go (12/12/2026) and four days after a final written warning (12/10/2026). The report says the employee 'called in the injury after termination' and did not report it at the time. Injury type is listed as 'Unknown' on the form, so it is left null. The lost time entry is the employee's claim only, with no duration, so weeks off work are not stated. No treatment is reported and hospitalization is not stated. No claim number, wage or attorney is given. The report was submitted by D. Ross, Owner."
+   },
+   "intake_seconds": 21.7,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "policy_number",
+    "date_of_injury",
+    "date_reported",
+    "body_part",
+    "description",
+    "treatment",
+    "lost_time",
+    "witness"
+   ],
+   "unverified": [],
+   "route": "SIU_REVIEW",
+   "route_label": "Special investigations (SIU) review",
+   "autonomy": "RECOMMEND",
+   "reasons": [
+    "Red-flag score 8 (threshold 4): recommend SIU review before any payment."
+   ],
+   "missing": [],
+   "siu": {
+    "score": 8,
+    "items": [
+     [
+      "Reported 38 days after injury (over 30)",
+      2
+     ],
+     [
+      "Friday injury first reported on a Monday",
+      1
+     ],
+     [
+      "Reported near termination or discipline",
+      3
+     ],
+     [
+      "No witness",
+      1
+     ],
+     [
+      "Unclear how or when it happened",
+      1
+     ]
+    ]
+   },
+   "report_lag_days": 38,
+   "handoff": {
+    "adjuster_summary": "Kyle Benton, a painter at Ridgecrest Auto Body, reported a left knee injury on 12/14/2026 that he says happened while moving a bumper on a Friday last month. The employer lists 11/06/2026 as the date of injury and gives the time as unknown. The report came two days after he was let go on 12/12/2026, and that followed a final written warning on 12/10/2026. He told no one at the time, there was no witness and no treatment is reported, and the injury type is unknown. The rules engine scored the red flags at 8 against a threshold of 4 and routed the claim to SIU review before any payment.",
+    "next_actions": [
+     "Refer the file to SIU and hold any payment until SIU has reviewed it.",
+     "Ask SIU to confirm the date and circumstances of the injury, since the employer's 11/06/2026 date comes from a vague 'a Friday last month' statement with no time given.",
+     "Gather the missing details: injury type, average weekly wage, whether he was hospitalized, and a recorded statement from the employee and from the employer, D. Ross."
+    ],
+    "outreach": null
+   },
+   "handoff_seconds": 8.9,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WAITING_FOR_HUMAN_APPROVAL",
+    "payload": {
+     "source_doc": "C-104",
+     "doc_type": "FIRST_REPORT_OF_INJURY",
+     "route": "SIU_REVIEW",
+     "claim_number": null,
+     "policy_number": "WC-5520-0187",
+     "employee_name": "Kyle Benton",
+     "employer_name": "Ridgecrest Auto Body",
+     "date_of_injury": "2026-11-06",
+     "body_part": "Left knee",
+     "injury_type": null,
+     "lost_time": "yes"
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 21.7,
+     "doc_type": "FIRST_REPORT_OF_INJURY"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 10,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "SIU_REVIEW",
+     "autonomy": "RECOMMEND",
+     "reasons": [
+      "Red-flag score 8 (threshold 4): recommend SIU review before any payment."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 8.9
+    },
+    {
+     "step": "write_back",
+     "status": "WAITING_FOR_HUMAN_APPROVAL"
+    }
+   ],
+   "expected": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "route": "SIU_REVIEW"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-105",
+   "document": "FIRST REPORT OF INJURY - EMPLOYER SUBMISSION\nEmployer: Peakview Home Health           Policy #: WC-6102-3345\nEmployee: Aisha Grant                     Job title: Home health aide\nDate of injury: 12/03/2026  Time: 7:15 AM\nDate employer notified: 12/03/2026\nLocation: Client residence, icy front steps\nDescription: Slipped on ice walking into a client's home and fell on her outstretched right hand.\nBody part: Right wrist      Injury type: Fracture\nTreatment: ER at Mercy Health, cast applied, follow-up with ortho 12/10.\nLost time: Yes. Doctor's note: off work 6 weeks. Last day worked 12/03/2026.\nAverage weekly wage: $780\nWitness: Client (Mrs. Hollis)\nSubmitted by: P. Nguyen, Office Manager\n",
+   "intake": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "doc_type_reason": "Employer-submitted form reporting a new slip-and-fall injury to an employee.",
+    "fields": {
+     "employee_name": {
+      "value": "Aisha Grant",
+      "evidence": "Employee: Aisha Grant"
+     },
+     "employer_name": {
+      "value": "Peakview Home Health",
+      "evidence": "Employer: Peakview Home Health"
+     },
+     "policy_number": {
+      "value": "WC-6102-3345",
+      "evidence": "Policy #: WC-6102-3345"
+     },
+     "claim_number": {
+      "value": null,
+      "evidence": null
+     },
+     "date_of_injury": {
+      "value": "2026-12-03",
+      "evidence": "Date of injury: 12/03/2026"
+     },
+     "date_reported": {
+      "value": "2026-12-03",
+      "evidence": "Date employer notified: 12/03/2026"
+     },
+     "body_part": {
+      "value": "Right wrist",
+      "evidence": "Body part: Right wrist"
+     },
+     "injury_type": {
+      "value": "Fracture",
+      "evidence": "Injury type: Fracture"
+     },
+     "description": {
+      "value": "Slipped on ice walking into a client's home and fell on her outstretched right hand.",
+      "evidence": "Slipped on ice walking into a client's home and fell on her outstretched right hand."
+     },
+     "treatment": {
+      "value": "ER at Mercy Health, cast applied, follow-up with ortho 12/10.",
+      "evidence": "ER at Mercy Health, cast applied, follow-up with ortho 12/10."
+     },
+     "lost_time": {
+      "value": "yes",
+      "evidence": "Lost time: Yes."
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": "Client (Mrs. Hollis)",
+      "evidence": "Witness: Client (Mrs. Hollis)"
+     },
+     "average_weekly_wage": {
+      "value": "780",
+      "evidence": "Average weekly wage: $780"
+     },
+     "weeks_off_work": {
+      "value": 6,
+      "evidence": "off work 6 weeks"
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [],
+    "notes": "Hospitalized is unknown: the form says she was treated in the ER (Mercy Health) but does not say she was admitted. The date employer notified is used as date_reported. The form does not state when the carrier was notified. The follow-up date '12/10' has no year; it is presumably 2026 but is not stated. No claim number appears on the form."
+   },
+   "intake_seconds": 11.8,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "policy_number",
+    "date_of_injury",
+    "date_reported",
+    "body_part",
+    "injury_type",
+    "description",
+    "treatment",
+    "lost_time",
+    "witness",
+    "average_weekly_wage",
+    "weeks_off_work"
+   ],
+   "unverified": [],
+   "route": "LOST_TIME_ADJUSTER",
+   "route_label": "Lost-time adjuster",
+   "autonomy": "RECOMMEND",
+   "reasons": [
+    "Worker is off work: needs a lost-time adjuster and an indemnity reserve."
+   ],
+   "missing": [],
+   "siu": {
+    "score": 0,
+    "items": []
+   },
+   "report_lag_days": 0,
+   "reserve_estimate": {
+    "weekly_rate": 520.0,
+    "weeks": 6,
+    "indemnity": 3120.0,
+    "basis": "Demo formula: 2/3 of average weekly wage x weeks off. A real build uses the state's rate table."
+   },
+   "handoff": {
+    "adjuster_summary": "Aisha Grant, a home health aide at Peakview Home Health (policy WC-6102-3345), slipped on ice at a client's front steps on 12/03/2026 and fell on her outstretched right hand, fracturing her right wrist. She was treated at the Mercy Health ER and casted, and her doctor has taken her off work for 6 weeks (last day worked 12/03/2026). Average weekly wage is $780, and an ortho follow-up is scheduled for 12/10. Hospitalization status is not stated, and no claim number has been assigned yet.",
+    "next_actions": [
+     "Open the lost-time claim and set the indemnity reserve using the $780 average weekly wage and the 6-week work restriction.",
+     "Obtain the Mercy Health ER records and the 12/10 ortho follow-up note to confirm the diagnosis and update the expected time off work.",
+     "Contact the witness (client Mrs. Hollis) for a statement and confirm whether Ms. Grant was hospitalized."
+    ],
+    "outreach": null
+   },
+   "handoff_seconds": 9.4,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WAITING_FOR_HUMAN_APPROVAL",
+    "payload": {
+     "source_doc": "C-105",
+     "doc_type": "FIRST_REPORT_OF_INJURY",
+     "route": "LOST_TIME_ADJUSTER",
+     "claim_number": null,
+     "policy_number": "WC-6102-3345",
+     "employee_name": "Aisha Grant",
+     "employer_name": "Peakview Home Health",
+     "date_of_injury": "2026-12-03",
+     "body_part": "Right wrist",
+     "injury_type": "Fracture",
+     "lost_time": "yes"
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 11.8,
+     "doc_type": "FIRST_REPORT_OF_INJURY"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 13,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "LOST_TIME_ADJUSTER",
+     "autonomy": "RECOMMEND",
+     "reasons": [
+      "Worker is off work: needs a lost-time adjuster and an indemnity reserve."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 9.4
+    },
+    {
+     "step": "write_back",
+     "status": "WAITING_FOR_HUMAN_APPROVAL"
+    }
+   ],
+   "expected": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "route": "LOST_TIME_ADJUSTER"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-106",
+   "document": "LAKESHORE ORTHOPEDICS - OFFICE VISIT NOTE\nPatient: Aisha Grant     DOB: 04/19/1991\nDate of service: 12/10/2026\nClaim #: PIE-WC-781455      Payer: Pie Insurance (workers' comp)\nProvider: S. Mendel, MD\n\nChief complaint: Follow-up, right distal radius fracture (fall 12/03/2026, work-related).\nExam: Cast intact, swelling reduced, fingers warm with good capillary refill.\nX-ray: Non-displaced fracture, stable alignment.\nPlan: Continue cast 4 more weeks. No use of right hand at work. Recheck 01/07/2027.\nWork status: Off work until recheck.\nCPT: 99213   Billed: $185.00\n",
+   "intake": {
+    "doc_type": "MEDICAL_RECORD",
+    "doc_type_reason": "Office visit note from an orthopedic provider with CPT code and billed amount.",
+    "fields": {
+     "employee_name": {
+      "value": "Aisha Grant",
+      "evidence": "Patient: Aisha Grant"
+     },
+     "employer_name": {
+      "value": null,
+      "evidence": null
+     },
+     "policy_number": {
+      "value": null,
+      "evidence": null
+     },
+     "claim_number": {
+      "value": "PIE-WC-781455",
+      "evidence": "Claim #: PIE-WC-781455"
+     },
+     "date_of_injury": {
+      "value": "2026-12-03",
+      "evidence": "fall 12/03/2026, work-related"
+     },
+     "date_reported": {
+      "value": null,
+      "evidence": null
+     },
+     "body_part": {
+      "value": "right distal radius",
+      "evidence": "right distal radius fracture"
+     },
+     "injury_type": {
+      "value": "fracture",
+      "evidence": "right distal radius fracture"
+     },
+     "description": {
+      "value": "Fall, work-related",
+      "evidence": "fall 12/03/2026, work-related"
+     },
+     "treatment": {
+      "value": "Cast; continue cast 4 more weeks, recheck 01/07/2027",
+      "evidence": "Continue cast 4 more weeks"
+     },
+     "lost_time": {
+      "value": "yes",
+      "evidence": "Off work until recheck"
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": null,
+      "evidence": null
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [],
+    "notes": "Dates are read as MM/DD/YYYY (DOB 04/19/1991 confirms this). Date of service is 2026-12-10, but no report date for the injury is stated, so date_reported is null. Worker is off work until the 2027-01-07 recheck, but the note gives no number of weeks, so weeks_off_work is null. The note says only 'fall'. It gives no height, location or circumstances. Employer, policy number and hospitalization are not stated. This is a follow-up visit, so the original first report of injury is not in this document."
+   },
+   "intake_seconds": 13.4,
+   "verified": [
+    "employee_name",
+    "claim_number",
+    "date_of_injury",
+    "body_part",
+    "injury_type",
+    "description",
+    "treatment",
+    "lost_time"
+   ],
+   "unverified": [],
+   "route": "ATTACH_TO_CLAIM",
+   "route_label": "Index to existing claim",
+   "autonomy": "AUTO",
+   "reasons": [
+    "Medical Record with claim number PIE-WC-781455: index it to that claim."
+   ],
+   "missing": [],
+   "siu": null,
+   "handoff": {
+    "adjuster_summary": "Aisha Grant has a work-related right distal radius fracture from a fall on 12/03/2026. The 12/10/2026 Lakeshore Orthopedics follow-up (Dr. S. Mendel) shows a non-displaced fracture with stable alignment. Plan is to continue the cast 4 more weeks, no use of the right hand at work, and recheck on 01/07/2027, with Grant off work until then. The visit was billed at $185.00 (CPT 99213).",
+    "next_actions": [
+     "Index this visit note to claim PIE-WC-781455.",
+     "Note the off-work status through the 01/07/2027 recheck for lost-time tracking.",
+     "Route the $185.00 bill (CPT 99213) for standard medical bill review."
+    ],
+    "outreach": null
+   },
+   "handoff_seconds": 6.9,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WRITTEN",
+    "payload": {
+     "source_doc": "C-106",
+     "doc_type": "MEDICAL_RECORD",
+     "route": "ATTACH_TO_CLAIM",
+     "claim_number": "PIE-WC-781455",
+     "policy_number": null,
+     "employee_name": "Aisha Grant",
+     "employer_name": null,
+     "date_of_injury": "2026-12-03",
+     "body_part": "right distal radius",
+     "injury_type": "fracture",
+     "lost_time": "yes"
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 13.4,
+     "doc_type": "MEDICAL_RECORD"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 8,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "ATTACH_TO_CLAIM",
+     "autonomy": "AUTO",
+     "reasons": [
+      "Medical Record with claim number PIE-WC-781455: index it to that claim."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 6.9
+    },
+    {
+     "step": "write_back",
+     "status": "WRITTEN"
+    }
+   ],
+   "expected": {
+    "doc_type": "MEDICAL_RECORD",
+    "route": "ATTACH_TO_CLAIM"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-107",
+   "document": "FIRST REPORT OF INJURY - EMPLOYER SUBMISSION\nEmployer: Summit Roofing & Exteriors     Policy #: WC-7781-0042\nEmployee: Ben Kowalski                    Job title: Roofer\nDate of injury: 12/15/2026  Time: 2:30 PM\nDate employer notified: 12/15/2026\nLocation: Job site, 44 Cherry Lane, Holland, MI\nDescription: Employee fell approximately 18 feet from a roof edge when a harness anchor pulled loose. Taken by ambulance.\nBody part: Head, spine, left leg   Injury type: Multiple - head injury, suspected spinal fracture\nTreatment: Admitted to Spectrum Butterworth ICU.\nLost time: Yes\nWitness: Two crew members (names to follow)\nSubmitted by: L. Carter, Safety Manager\n",
+   "intake": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "doc_type_reason": "Employer submission form reporting a new injury to an employee.",
+    "fields": {
+     "employee_name": {
+      "value": "Ben Kowalski",
+      "evidence": "Employee: Ben Kowalski"
+     },
+     "employer_name": {
+      "value": "Summit Roofing & Exteriors",
+      "evidence": "Employer: Summit Roofing & Exteriors"
+     },
+     "policy_number": {
+      "value": "WC-7781-0042",
+      "evidence": "Policy #: WC-7781-0042"
+     },
+     "claim_number": {
+      "value": null,
+      "evidence": null
+     },
+     "date_of_injury": {
+      "value": "2026-12-15",
+      "evidence": "Date of injury: 12/15/2026"
+     },
+     "date_reported": {
+      "value": "2026-12-15",
+      "evidence": "Date employer notified: 12/15/2026"
+     },
+     "body_part": {
+      "value": "Head, spine, left leg",
+      "evidence": "Body part: Head, spine, left leg"
+     },
+     "injury_type": {
+      "value": "Multiple - head injury, suspected spinal fracture",
+      "evidence": "Injury type: Multiple - head injury, suspected spinal fracture"
+     },
+     "description": {
+      "value": "Employee fell approximately 18 feet from a roof edge when a harness anchor pulled loose. Taken by ambulance.",
+      "evidence": "Employee fell approximately 18 feet from a roof edge when a harness anchor pulled loose."
+     },
+     "treatment": {
+      "value": "Admitted to Spectrum Butterworth ICU.",
+      "evidence": "Admitted to Spectrum Butterworth ICU."
+     },
+     "lost_time": {
+      "value": "yes",
+      "evidence": "Lost time: Yes"
+     },
+     "hospitalized": {
+      "value": "yes",
+      "evidence": "Admitted to Spectrum Butterworth ICU."
+     },
+     "witness": {
+      "value": "Two crew members (names to follow)",
+      "evidence": "Witness: Two crew members (names to follow)"
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [
+     {
+      "code": "SEVERE_INJURY",
+      "evidence": "Employee fell approximately 18 feet from a roof edge when a harness anchor pulled loose."
+     },
+     {
+      "code": "SEVERE_INJURY",
+      "evidence": "Admitted to Spectrum Butterworth ICU."
+     }
+    ],
+    "notes": "Harness anchor failure is reported as the cause, so possible equipment or third-party liability. Witness names were not provided and are to follow. Time of injury was 2:30 PM. Submitted by L. Carter, Safety Manager. Length of time off work and average weekly wage are not stated."
+   },
+   "intake_seconds": 10.7,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "policy_number",
+    "date_of_injury",
+    "date_reported",
+    "body_part",
+    "injury_type",
+    "description",
+    "treatment",
+    "lost_time",
+    "hospitalized",
+    "witness"
+   ],
+   "unverified": [],
+   "route": "LARGE_LOSS",
+   "route_label": "Large-loss supervisor, alert now",
+   "autonomy": "HUMAN",
+   "reasons": [
+    "Severe injury or hospital admission: large-loss supervisor is alerted right away."
+   ],
+   "missing": [],
+   "siu": null,
+   "handoff": {
+    "adjuster_summary": "Ben Kowalski, a roofer with Summit Roofing & Exteriors (policy WC-7781-0042), fell about 18 feet from a roof edge on 12/15/2026 when a harness anchor pulled loose. He was taken by ambulance and admitted to the ICU at Spectrum Butterworth with a head injury and a suspected spinal fracture, plus a left leg injury. This is a lost-time claim with a severe injury and hospitalization, and the failed harness anchor is a safety issue that two crew members witnessed.",
+    "next_actions": [
+     "Alert the large-loss supervisor now and open the claim file. No claim number has been assigned yet.",
+     "Contact L. Carter (Safety Manager, Summit Roofing) for the names of the two witnesses, the average weekly wage, and details on the harness anchor failure.",
+     "Contact Spectrum Butterworth for medical updates and expected duration of disability, since weeks off work is not yet known."
+    ],
+    "outreach": null
+   },
+   "handoff_seconds": 8.0,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WAITING_FOR_HUMAN_APPROVAL",
+    "payload": {
+     "source_doc": "C-107",
+     "doc_type": "FIRST_REPORT_OF_INJURY",
+     "route": "LARGE_LOSS",
+     "claim_number": null,
+     "policy_number": "WC-7781-0042",
+     "employee_name": "Ben Kowalski",
+     "employer_name": "Summit Roofing & Exteriors",
+     "date_of_injury": "2026-12-15",
+     "body_part": "Head, spine, left leg",
+     "injury_type": "Multiple - head injury, suspected spinal fracture",
+     "lost_time": "yes"
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 10.7,
+     "doc_type": "FIRST_REPORT_OF_INJURY"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 12,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "LARGE_LOSS",
+     "autonomy": "HUMAN",
+     "reasons": [
+      "Severe injury or hospital admission: large-loss supervisor is alerted right away."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 8.0
+    },
+    {
+     "step": "write_back",
+     "status": "WAITING_FOR_HUMAN_APPROVAL"
+    }
+   ],
+   "expected": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "route": "LARGE_LOSS"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-108",
+   "document": "FIRST REPORT OF INJURY - EMPLOYER SUBMISSION\nEmployer: Greenfield Dental Group         Policy #:\nEmployee: Priya Shah                      Job title: Dental hygienist\nDate of injury:            Time:\nDate employer notified: 12/12/2026\nLocation: Operatory 2\nDescription: Numbness and tingling in right hand, worse at end of day. Employee thinks it is from scaling work.\nBody part: Right hand/wrist   Injury type: Repetitive strain (possible carpal tunnel)\nTreatment: Has appointment with PCP next week\nLost time: None so far\nWitness: N/A\nSubmitted by: front desk\n",
+   "intake": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "doc_type_reason": "Employer-submitted form reporting a new repetitive strain injury to an employee.",
+    "fields": {
+     "employee_name": {
+      "value": "Priya Shah",
+      "evidence": "Employee: Priya Shah"
+     },
+     "employer_name": {
+      "value": "Greenfield Dental Group",
+      "evidence": "Employer: Greenfield Dental Group"
+     },
+     "policy_number": {
+      "value": null,
+      "evidence": null
+     },
+     "claim_number": {
+      "value": null,
+      "evidence": null
+     },
+     "date_of_injury": {
+      "value": null,
+      "evidence": null
+     },
+     "date_reported": {
+      "value": "2026-12-12",
+      "evidence": "Date employer notified: 12/12/2026"
+     },
+     "body_part": {
+      "value": "Right hand/wrist",
+      "evidence": "Body part: Right hand/wrist"
+     },
+     "injury_type": {
+      "value": "Repetitive strain (possible carpal tunnel)",
+      "evidence": "Injury type: Repetitive strain (possible carpal tunnel)"
+     },
+     "description": {
+      "value": "Numbness and tingling in right hand, worse at end of day. Employee thinks it is from scaling work.",
+      "evidence": "Numbness and tingling in right hand, worse at end of day. Employee thinks it is from scaling work."
+     },
+     "treatment": {
+      "value": "Has appointment with PCP next week",
+      "evidence": "Treatment: Has appointment with PCP next week"
+     },
+     "lost_time": {
+      "value": "no",
+      "evidence": "Lost time: None so far"
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": null,
+      "evidence": "Witness: N/A"
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [
+     {
+      "code": "VAGUE_MECHANISM",
+      "evidence": "Employee thinks it is from scaling work."
+     }
+    ],
+    "notes": "Policy number is blank on the form. Date of injury and time are blank; the only date given is the employer notification date (12/12/2026), which is read as the date reported. The date format is ambiguous in principle (MM/DD vs DD/MM), but 12/12 is the same either way. Injury is a gradual or repetitive onset with no specific incident date; the cause is the employee's own belief, and no provider has diagnosed it yet (carpal tunnel is only 'possible'). Hospitalization is not mentioned, so it is marked unknown. Lost time is 'none so far', so this may change. Location is given as Operatory 2. Job title is dental hygienist. The form was submitted by the front desk, with no named individual."
+   },
+   "intake_seconds": 11.3,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "date_reported",
+    "body_part",
+    "injury_type",
+    "description",
+    "treatment",
+    "lost_time"
+   ],
+   "unverified": [],
+   "route": "HOLD_MISSING_INFO",
+   "route_label": "Hold, request missing info",
+   "autonomy": "AUTO",
+   "reasons": [
+    "Cannot set up the claim yet. Missing: policy number, date of injury."
+   ],
+   "missing": [
+    "policy number",
+    "date of injury"
+   ],
+   "siu": {
+    "score": 2,
+    "items": [
+     [
+      "No witness",
+      1
+     ],
+     [
+      "Unclear how or when it happened",
+      1
+     ]
+    ]
+   },
+   "handoff": {
+    "adjuster_summary": "Priya Shah, a dental hygienist at Greenfield Dental Group, reported numbness and tingling in her right hand and wrist, possibly carpal tunnel from repetitive scaling work. The employer was notified on 12/12/2026, and she has no lost time so far and a PCP appointment next week. The claim can't be set up yet because the policy number and date of injury are missing from the first report.",
+    "next_actions": [
+     "Email Greenfield Dental Group to request the policy number and date of injury.",
+     "Keep the claim on hold and do not set it up until both items are received.",
+     "When the employer replies, update the file and re-run routing."
+    ],
+    "outreach": "Subject: Information needed to open workers' compensation claim - Priya Shah\n\nHello,\n\nThank you for submitting the First Report of Injury for Priya Shah, received after the employer was notified on 12/12/2026. To set up the claim, we still need the following:\n\n1. Policy number\n2. Date of injury\n\nPlease reply with these two items at your earliest convenience so we can continue reviewing the claim.\n\nThank you,\nClaims Team, Pie Insurance (demo)"
+   },
+   "handoff_seconds": 8.0,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WRITTEN",
+    "payload": {
+     "source_doc": "C-108",
+     "doc_type": "FIRST_REPORT_OF_INJURY",
+     "route": "HOLD_MISSING_INFO",
+     "claim_number": null,
+     "policy_number": null,
+     "employee_name": "Priya Shah",
+     "employer_name": "Greenfield Dental Group",
+     "date_of_injury": null,
+     "body_part": "Right hand/wrist",
+     "injury_type": "Repetitive strain (possible carpal tunnel)",
+     "lost_time": "no"
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 11.3,
+     "doc_type": "FIRST_REPORT_OF_INJURY"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 8,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "HOLD_MISSING_INFO",
+     "autonomy": "AUTO",
+     "reasons": [
+      "Cannot set up the claim yet. Missing: policy number, date of injury."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 8.0
+    },
+    {
+     "step": "write_back",
+     "status": "WRITTEN"
+    }
+   ],
+   "expected": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "route": "HOLD_MISSING_INFO"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-109",
+   "document": "PEAKVIEW HOME HEALTH - WAGE STATEMENT\nEmployee: Aisha Grant\nClaim #: PIE-WC-781455\nPrepared for: Pie Insurance, claims dept.\n\nGross wages, 13 weeks before injury (09/03/2026 - 12/02/2026):\nWeeks 1-13 total: $10,140.00\nAverage weekly wage: $780.00\nFringe benefits: health insurance continued during leave.\n\nPrepared by: P. Nguyen, Office Manager, 12/12/2026\n",
+   "intake": {
+    "doc_type": "WAGE_STATEMENT",
+    "doc_type_reason": "The document is a payroll statement giving gross wages and average weekly wage for the employee.",
+    "fields": {
+     "employee_name": {
+      "value": "Aisha Grant",
+      "evidence": "Employee: Aisha Grant"
+     },
+     "employer_name": {
+      "value": "Peakview Home Health",
+      "evidence": "PEAKVIEW HOME HEALTH - WAGE STATEMENT"
+     },
+     "policy_number": {
+      "value": null,
+      "evidence": null
+     },
+     "claim_number": {
+      "value": "PIE-WC-781455",
+      "evidence": "Claim #: PIE-WC-781455"
+     },
+     "date_of_injury": {
+      "value": null,
+      "evidence": null
+     },
+     "date_reported": {
+      "value": null,
+      "evidence": null
+     },
+     "body_part": {
+      "value": null,
+      "evidence": null
+     },
+     "injury_type": {
+      "value": null,
+      "evidence": null
+     },
+     "description": {
+      "value": null,
+      "evidence": null
+     },
+     "treatment": {
+      "value": null,
+      "evidence": null
+     },
+     "lost_time": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": null,
+      "evidence": null
+     },
+     "average_weekly_wage": {
+      "value": "780.00",
+      "evidence": "Average weekly wage: $780.00"
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [],
+    "notes": "The injury date is not stated. The wage period ends 12/02/2026 and is described as '13 weeks before injury', so the injury date is likely close to that, but it is not given and was not filled in. The statement says 'health insurance continued during leave', which suggests the worker is on leave, but it gives no duration, so lost_time is left as unknown. Gross wages of $10,140.00 over 13 weeks works out to $780.00 a week, which matches the stated average. The statement was prepared 12/12/2026 by P. Nguyen, Office Manager. This is not the date the injury was reported."
+   },
+   "intake_seconds": 9.1,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "claim_number",
+    "average_weekly_wage"
+   ],
+   "unverified": [],
+   "route": "ATTACH_TO_CLAIM",
+   "route_label": "Index to existing claim",
+   "autonomy": "AUTO",
+   "reasons": [
+    "Wage Statement with claim number PIE-WC-781455: index it to that claim."
+   ],
+   "missing": [],
+   "siu": null,
+   "handoff": {
+    "adjuster_summary": "Peakview Home Health sent a wage statement for employee Aisha Grant, referencing claim PIE-WC-781455. It shows total gross wages of $10,140.00 over the 13 weeks before injury (09/03/2026 - 12/02/2026), an average weekly wage of $780.00, and that health insurance continued during leave. The document has no injury details, policy number, or lost-time information.",
+    "next_actions": [
+     "Index the wage statement to claim PIE-WC-781455.",
+     "Check that the $780.00 average weekly wage ($10,140.00 over 13 weeks) matches the AWW on the claim file.",
+     "Note on the file that health insurance continued during leave, per the employer."
+    ],
+    "outreach": null
+   },
+   "handoff_seconds": 7.2,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WRITTEN",
+    "payload": {
+     "source_doc": "C-109",
+     "doc_type": "WAGE_STATEMENT",
+     "route": "ATTACH_TO_CLAIM",
+     "claim_number": "PIE-WC-781455",
+     "policy_number": null,
+     "employee_name": "Aisha Grant",
+     "employer_name": "Peakview Home Health",
+     "date_of_injury": null,
+     "body_part": null,
+     "injury_type": null,
+     "lost_time": null
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 9.1,
+     "doc_type": "WAGE_STATEMENT"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 4,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "ATTACH_TO_CLAIM",
+     "autonomy": "AUTO",
+     "reasons": [
+      "Wage Statement with claim number PIE-WC-781455: index it to that claim."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 7.2
+    },
+    {
+     "step": "write_back",
+     "status": "WRITTEN"
+    }
+   ],
+   "expected": {
+    "doc_type": "WAGE_STATEMENT",
+    "route": "ATTACH_TO_CLAIM"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  },
+  {
+   "id": "C-110",
+   "document": "From: kbrandt@northlinepackaging.example\nSubject: Re: Dana Whitfield injury report\n\nHello, sending this again in case the first one did not go through. Dana Whitfield, warehouse, hurt her lower back lifting a case on Dec 8 2026. She went to Lakeshore Urgent Care and is on light duty. Policy WC-4410-2291.\n\nThanks,\nKaren Brandt, HR, Northline Packaging\n",
+   "intake": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "doc_type_reason": "An HR contact is reporting a worker's back injury by email, though she says it is a resend of an earlier report.",
+    "fields": {
+     "employee_name": {
+      "value": "Dana Whitfield",
+      "evidence": "Dana Whitfield, warehouse, hurt her lower back"
+     },
+     "employer_name": {
+      "value": "Northline Packaging",
+      "evidence": "Karen Brandt, HR, Northline Packaging"
+     },
+     "policy_number": {
+      "value": "WC-4410-2291",
+      "evidence": "Policy WC-4410-2291"
+     },
+     "claim_number": {
+      "value": null,
+      "evidence": null
+     },
+     "date_of_injury": {
+      "value": "2026-12-08",
+      "evidence": "lifting a case on Dec 8 2026"
+     },
+     "date_reported": {
+      "value": null,
+      "evidence": null
+     },
+     "body_part": {
+      "value": "lower back",
+      "evidence": "hurt her lower back"
+     },
+     "injury_type": {
+      "value": null,
+      "evidence": null
+     },
+     "description": {
+      "value": "Hurt her lower back lifting a case",
+      "evidence": "hurt her lower back lifting a case on Dec 8 2026"
+     },
+     "treatment": {
+      "value": "Seen at Lakeshore Urgent Care; on light duty",
+      "evidence": "She went to Lakeshore Urgent Care and is on light duty"
+     },
+     "lost_time": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "hospitalized": {
+      "value": "unknown",
+      "evidence": null
+     },
+     "witness": {
+      "value": null,
+      "evidence": null
+     },
+     "average_weekly_wage": {
+      "value": null,
+      "evidence": null
+     },
+     "weeks_off_work": {
+      "value": null,
+      "evidence": null
+     },
+     "attorney_name": {
+      "value": null,
+      "evidence": null
+     }
+    },
+    "red_flags": [
+     {
+      "code": "RESENT_OR_DUPLICATE_NOTICE",
+      "evidence": "sending this again in case the first one did not go through"
+     }
+    ],
+    "notes": "The email has no send date, so date_reported is null. The sender says an earlier report may not have arrived, so check for an existing claim for Dana Whitfield before creating a new one. The email says she is on light duty. It does not say whether she lost time from work or was hospitalized, so lost_time and hospitalized are unknown. The injury type (strain, sprain, etc.) is not stated."
+   },
+   "intake_seconds": 12.8,
+   "verified": [
+    "employee_name",
+    "employer_name",
+    "policy_number",
+    "date_of_injury",
+    "body_part",
+    "description",
+    "treatment"
+   ],
+   "unverified": [],
+   "route": "DUPLICATE",
+   "route_label": "Merge as duplicate notice",
+   "autonomy": "AUTO",
+   "reasons": [
+    "Same worker and injury date as C-101: merge, do not open a second claim."
+   ],
+   "missing": [],
+   "siu": null,
+   "duplicate_of": "C-101",
+   "handoff": {
+    "adjuster_summary": "Karen Brandt (HR, Northline Packaging) re-sent a report that warehouse employee Dana Whitfield hurt her lower back lifting a case on Dec 8 2026 (policy WC-4410-2291). She was seen at Lakeshore Urgent Care and is on light duty. The rules engine matched this to an existing claim, C-101, for the same worker and injury date, so it appears to be a resend of the original report rather than a new injury.",
+    "next_actions": [
+     "Confirm the worker and injury date match claim C-101, then merge this email into that file instead of opening a second claim.",
+     "Add the urgent care visit and light duty status to C-101 if they are not already recorded.",
+     "Lost time, hospitalization, average weekly wage and date reported are not stated in this email. Check whether C-101 already has them."
+    ],
+    "outreach": null
+   },
+   "handoff_seconds": 8.3,
+   "write_back": {
+    "target": "claims system (mock)",
+    "status": "WRITTEN",
+    "payload": {
+     "source_doc": "C-110",
+     "doc_type": "FIRST_REPORT_OF_INJURY",
+     "route": "DUPLICATE",
+     "claim_number": null,
+     "policy_number": "WC-4410-2291",
+     "employee_name": "Dana Whitfield",
+     "employer_name": "Northline Packaging",
+     "date_of_injury": "2026-12-08",
+     "body_part": "lower back",
+     "injury_type": null,
+     "lost_time": null
+    }
+   },
+   "audit": [
+    {
+     "step": "intake_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 12.8,
+     "doc_type": "FIRST_REPORT_OF_INJURY"
+    },
+    {
+     "step": "grounding_check",
+     "verified": 7,
+     "unverified": []
+    },
+    {
+     "step": "rules_engine",
+     "route": "DUPLICATE",
+     "autonomy": "AUTO",
+     "reasons": [
+      "Same worker and injury date as C-101: merge, do not open a second claim."
+     ]
+    },
+    {
+     "step": "handoff_agent",
+     "model": "claude-sonnet-5-5",
+     "seconds": 8.3
+    },
+    {
+     "step": "write_back",
+     "status": "WRITTEN"
+    }
+   ],
+   "expected": {
+    "doc_type": "FIRST_REPORT_OF_INJURY",
+    "route": "DUPLICATE"
+   },
+   "doc_type_match": true,
+   "route_match": true
+  }
+ ]
+}

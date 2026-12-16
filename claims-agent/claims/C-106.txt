@@ -1,0 +1,12 @@
+LAKESHORE ORTHOPEDICS - OFFICE VISIT NOTE
+Patient: Aisha Grant     DOB: 04/19/1991
+Date of service: 12/10/2026
+Claim #: PIE-WC-781455      Payer: Pie Insurance (workers' comp)
+Provider: S. Mendel, MD
+
+Chief complaint: Follow-up, right distal radius fracture (fall 12/03/2026, work-related).
+Exam: Cast intact, swelling reduced, fingers warm with good capillary refill.
+X-ray: Non-displaced fracture, stable alignment.
+Plan: Continue cast 4 more weeks. No use of right hand at work. Recheck 01/07/2027.
+Work status: Off work until recheck.
+CPT: 99213   Billed: $185.00

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claims intake agent · N. J. Ruel</title>
+<meta name="description" content="An AI agent workflow that triages workers' comp claim mail: classify, extract with proof, route by rules, hand off to adjusters, keep humans in charge.">
+<meta name="theme-color" content="#0b0f14">
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--panel2:#0f151e;--line:#1f2a38;--text:#e7edf5;--dim:#93a1b3;--accent:#4fd1c5;--bad:#ff6b6b;--warn:#f6c85f;--blue:#7aa7ff;--purple:#baa5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}code,pre,.mono{font-family:Consolas,"Liberation Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+header small{color:var(--dim)}
+.hero{padding:28px 0 8px}.hero h1{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:0 0 10px}
+.hero p{color:var(--dim);max-width:820px;margin:0 0 8px;font-size:16px}.hero b{color:var(--text)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid #1d5446;background:#10281f;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat b{display:block;font-size:24px}.stat span{color:var(--dim);font-size:13px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px;align-items:stretch}
+.fstep{flex:1 1 150px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--dim);position:relative}
+.fstep b{color:var(--text);display:block;font-size:14px}.fstep i{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.fstep.llm i{color:var(--purple)}.fstep.code i{color:var(--accent)}.fstep.human i{color:var(--warn)}
+.cols{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:sticky;top:12px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);padding:10px 14px;cursor:pointer;font:inherit}
+.row:last-child{border-bottom:0}.row:hover{background:#16202c}.row[aria-current=true]{background:#14262a;box-shadow:inset 3px 0 0 var(--accent)}
+.row small{display:block;color:var(--dim);font-size:12.5px}
+.chip{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);margin-top:4px}
+.AUTO{color:var(--accent);border-color:#1d5446;background:#10281f}.RECOMMEND{color:var(--warn);border-color:#5a4a1d;background:#2a2410}.HUMAN{color:#ffb3b3;border-color:#5a2a2a;background:#2a1414}
+.ok{color:var(--accent)}.miss{color:var(--bad)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;transition:opacity .35s,transform .35s}
+.panel.hide{opacity:0;transform:translateY(8px)}
+.panel h3{margin:0 0 8px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel h3 .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 7px}
+.k.llm{background:#221d3a;color:var(--purple)}.k.code{background:#10281f;color:var(--accent)}.k.human{background:#2a2410;color:var(--warn)}
+.panel h3 .t{color:var(--dim);font-weight:400;font-size:12.5px;margin-left:auto}
+pre.doc{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.8px;color:#cdd6e2;max-height:300px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--dim);white-space:nowrap;width:1%}td q{color:var(--dim);font-size:12.5px}td q:before,td q:after{content:'"'}
+.route{font-size:20px;font-weight:600;margin:2px 0 6px}
+ul{margin:6px 0;padding-left:20px}.out{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+button.b{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:42px}button.b:hover{border-color:var(--accent)}
+.flags span{display:inline-block;margin:2px 6px 2px 0;font-size:12.5px;background:#2a1414;color:#ffb3b3;border-radius:6px;padding:2px 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+section.more{margin:30px 0}section.more h2{font-size:20px;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--dim);font-size:14px}.card b{color:var(--text);display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px;padding:18px 0 40px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.list{position:static}.grid2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap"><div><b>Nathaniel J. Ruel</b> <small>· AI workflow builder</small></div>
+<div><a href="../">Portfolio</a> · <a href="https://github.com/nathanielruel/nathanielruel.github.io/tree/main/claims-agent">Code</a></div></div></header>
+
+<div class="wrap">
+<div class="hero">
+<span class="tag">Built for Pie Insurance · Agentic Workflow Builder, Claims</span>
+<h1>Claims intake agent: from incoming mail to the right adjuster, with the reasons written down</h1>
+<p>Ten fake workers' comp documents (first reports of injury, an attorney letter, a medical note, a wage statement, a duplicate) go through a multi-step agent workflow. <b>Claude reads. Plain code decides. People approve anything risky.</b></p>
+<p>Every field comes with a quote from the document, every route comes with its reasons, and every step lands in an audit trail. The results below are a real recorded run, scored against an answer key written before the run.</p>
+<p style="font-size:14px">Honest scope: 10 hand-written test documents is a smoke test, not proof. Before go-live this would shadow-run on hundreds of real documents next to adjusters, with every miss reviewed.</p>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="flow">
+<div class="fstep llm"><i>Claude</i><b>1. Intake agent</b>Classify the document, pull out claim fields, quote the proof.</div>
+<div class="fstep code"><i>Code</i><b>2. Grounding check</b>Each quote must exist in the document, or the field is flagged.</div>
+<div class="fstep code"><i>Code</i><b>3. Rules engine</b>Missing info, duplicates, red-flag score, route, autonomy level.</div>
+<div class="fstep llm"><i>Claude</i><b>4. Hand-off agent</b>Adjuster summary, next actions, outreach draft.</div>
+<div class="fstep human"><i>Human in the loop</i><b>5. Write-back</b>Low-risk routes write; the rest wait for an adjuster's OK.</div>
+</div>
+
+<div class="btns"><button class="b" id="replay">▶ Replay this document</button><button class="b" id="tour">Play all 10</button><a class="b" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px" href="demo-full.mp4">Watch a 60-second recording</a></div>
+<div class="cols">
+<nav class="list" id="list" aria-label="Incoming documents"></nav>
+<main id="detail"></main>
+</div>
+
+<section class="more">
+<h2>How I'd run this at Pie</h2>
+<div class="cards">
+<div class="card"><b>Decide autonomy per step, not per agent</b>Low-risk work (indexing a medical note, merging a duplicate, asking an employer for a missing policy number) runs on its own. Lost-time and SIU get a recommendation. Litigation and large losses go straight to a person.</div>
+<div class="card"><b>Shadow test before go-live</b>Run beside adjusters on real mail, compare routes to what they did, and review every miss with Claims Quality and Compliance before turning on any write-back.</div>
+<div class="card"><b>Rules a claims lead can read</b>Thresholds (30-day late report, red-flag score 4) are plain settings, not hidden in a prompt. Changing a rule is a one-line change with a test.</div>
+<div class="card"><b>Measure what matters</b>Route accuracy, fields verified, share of documents handled without a touch, seconds per document, and adjuster override rate, tracked per week.</div>
+<div class="card"><b>Proof over trust</b>The model must quote the document for every field. Anything it can't back up is flagged, and auto-routes get downgraded to "recommend".</div>
+<div class="card"><b>Train the people who use it</b>A one-page job aid per route: what the agent did, what you check, how to override, and how to report a bad call so it feeds the next round of rules.</div>
+</div>
+</section>
+</div>
+
+<footer><div class="wrap">All names, companies, policies and claims are made up for this demo. Demo by Nathaniel J. Ruel. Stack: Python (standard library only) + Claude (Sonnet) through Claude Code headless mode or the Anthropic API. The indemnity estimate uses a placeholder formula, not a real state rate table. <a href="https://github.com/nathanielruel/nathanielruel.github.io/tree/main/claims-agent">See the code, prompts and rules</a>.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);let DATA,cur=0,timer=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AUTON={AUTO:'Agent does it',RECOMMEND:'Agent recommends, human approves',HUMAN:'Human decides'};
+const FL={employee_name:'Employee',employer_name:'Employer',policy_number:'Policy #',claim_number:'Claim #',date_of_injury:'Date of injury',date_reported:'Date reported',body_part:'Body part',injury_type:'Injury type',description:'What happened',treatment:'Treatment',lost_time:'Lost time',hospitalized:'Hospitalized',witness:'Witness',average_weekly_wage:'Avg weekly wage',weeks_off_work:'Weeks off work',attorney_name:'Attorney'};
+fetch('results.json').then(r=>r.json()).then(d=>{DATA=d;stats();list();const q=new URLSearchParams(location.search);const di=+(q.get('doc')||0);show(di,false);if(q.has('steps')){[...document.querySelectorAll('#detail .panel')].forEach((p,j)=>{if(j>=+q.get('steps'))p.style.visibility='hidden'})}if(q.has('tour'))tour();});
+function stats(){const s=DATA.summary,n=s.documents;$('#stats').innerHTML=[
+[`${s.route_correct}/${n}`,'routes match the answer key'],[`${s.doc_type_correct}/${n}`,'document types correct'],
+[`${s.fields_verified}/${s.fields_filled}`,'fields backed by a quote'],[`${s.auto} / ${s.recommend} / ${s.human}`,'auto / recommend / human'],
+[`${s.avg_seconds_per_doc}s`,'model time per document'],[`${s.wall_clock_seconds}s`,`whole batch (${n} docs, run in parallel)`]
+].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');}
+function list(){$('#list').innerHTML=DATA.results.map((r,i)=>`<button class="row" data-i="${i}"><b>${r.id}</b> · ${esc(r.intake.doc_type.replaceAll('_',' ').toLowerCase())}<small>${esc(r.route_label)}</small><span class="chip ${r.autonomy}">${AUTON[r.autonomy]}</span> <span class="${r.route_match?'ok':'miss'}" title="vs answer key">${r.route_match?'✓':'✗ expected '+r.expected.route}</span></button>`).join('');
+document.querySelectorAll('.row').forEach(b=>b.onclick=()=>{stop();show(+b.dataset.i,true)});}
+function show(i,anim){cur=i;const r=DATA.results[i];document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+const f=r.intake.fields,ver=new Set(r.verified);
+const rows=Object.keys(FL).filter(k=>f[k]&&f[k].value!=null&&f[k].value!=='').map(k=>`<tr><td>${FL[k]}</td><td>${esc(f[k].value)} ${f[k].value==='unknown'?'<span style="color:var(--dim)">(not stated)</span>':ver.has(k)?'<span class="ok" title="quote found in document">✓</span>':'<span class="miss" title="quote not found">⚠ unverified</span>'}${f[k].evidence?`<br><q>${esc(f[k].evidence)}</q>`:''}</td></tr>`).join('');
+const flags=(r.intake.red_flags||[]).map(x=>`<span title="${esc(x.evidence)}">${esc(x.code.replaceAll('_',' ').toLowerCase())}</span>`).join('');
+const siu=r.siu&&r.siu.items.length?`<p class="mono" style="font-size:13px;color:var(--dim);margin:8px 0 0">Red-flag score ${r.siu.score} (SIU at 4): ${r.siu.items.map(x=>esc(x[0])+' +'+x[1]).join(' · ')}</p>`:'';
+const res=r.reserve_estimate?`<p style="margin:8px 0 0">Indemnity reserve suggestion: <b>$${r.reserve_estimate.indemnity.toLocaleString()}</b> ($${r.reserve_estimate.weekly_rate}/wk × ${r.reserve_estimate.weeks} wks) <small style="color:var(--dim)">· ${esc(r.reserve_estimate.basis)}</small></p>`:'';
+const dup=r.duplicate_of?`<p style="margin:8px 0 0">Linked to <b>${r.duplicate_of}</b></p>`:'';
+const h=r.handoff||{};
+$('#detail').innerHTML=`
+<div class="panel"><h3>Incoming document · ${r.id}</h3><pre class="doc">${esc(r.document)}</pre></div>
+<div class="panel"><h3><span class="k llm">Claude</span> 1. Intake agent <span class="t">${r.intake_seconds}s · ${esc(DATA.summary.model)}</span></h3>
+<p style="margin:0 0 8px">Type: <b>${esc(r.intake.doc_type.replaceAll('_',' '))}</b> <small style="color:var(--dim)">· ${esc(r.intake.doc_type_reason)}</small></p>
+<table>${rows}</table>${flags?`<div class="flags" style="margin-top:8px">Red flags: ${flags}</div>`:''}${r.intake.notes?`<p style="color:var(--dim);font-size:13px;margin:8px 0 0">Note: ${esc(r.intake.notes)}</p>`:''}</div>
+<div class="panel"><h3><span class="k code">Code</span> 2–3. Grounding check + rules engine <span class="t">${r.verified.length} verified, ${r.unverified.length} unverified</span></h3>
+<div class="route">→ ${esc(r.route_label)}</div><span class="chip ${r.autonomy}">${AUTON[r.autonomy]}</span>
+<ul>${r.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${siu}${res}${dup}
+<p style="margin:8px 0 0;font-size:13px">Shadow test: expected <span class="mono">${esc(r.expected.route)}</span> → <span class="${r.route_match?'ok':'miss'}">${r.route_match?'match ✓':'miss ✗'}</span></p></div>
+<div class="panel"><h3><span class="k llm">Claude</span> 4. Hand-off to the adjuster <span class="t">${r.handoff_seconds}s</span></h3>
+<p style="margin:0">${esc(h.adjuster_summary)}</p><ul>${(h.next_actions||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+${h.outreach?`<div style="font-size:13px;color:var(--dim);margin-top:6px">Outreach draft:</div><div class="out">${esc(h.outreach)}</div>`:''}</div>
+<div class="panel"><h3><span class="k human">Human in the loop</span> 5. Write-back + audit trail</h3>
+<p style="margin:0 0 6px">Status: <b class="${r.write_back.status==='WRITTEN'?'ok':''}" style="${r.write_back.status==='WRITTEN'?'':'color:var(--warn)'}">${r.write_back.status==='WRITTEN'?'Written to claim system (mock)':'Waiting for adjuster approval'}</b></p>
+<div class="grid2"><pre class="doc">${esc(JSON.stringify(r.write_back.payload,null,1))}</pre><pre class="doc">${esc(r.audit.map(a=>JSON.stringify(a)).join('\n'))}</pre></div></div>`;
+const ps=[...document.querySelectorAll('#detail .panel')];
+if(anim){ps.forEach((p,j)=>{if(j){p.classList.add('hide');setTimeout(()=>p.classList.remove('hide'),j*650)}});}
+}
+function stop(){clearInterval(timer);timer=null;}
+function tour(){stop();let i=0;show(i,true);timer=setInterval(()=>{i++;if(i>=DATA.results.length){stop();return}show(i,true);document.querySelector('.row[aria-current=true]').scrollIntoView({block:'nearest'})},5000);}
+$('#replay').onclick=()=>{stop();show(cur,true)};$('#tour').onclick=tour;
+</script>
+</body></html>
